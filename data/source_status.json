@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T21:02:43.234239+00:00",
+  "generatedAt": "2026-12-06T21:03:50.673647+00:00",
   "strategy": "USPTO Official Gazette refreshes automatically through GitHub Actions. CPVO is currently refreshed when new Variety Finder Excel exports are saved and imported. Owner profiles, internal research queues, and data-contract health checks are rebuilt after each data refresh.",
   "sources": [
     {
@@ -8,7 +8,7 @@
       "cadence": "Daily check for weekly Gazette issues",
       "recordCount": 3033,
       "latestRecordDate": "2026-11-17",
-      "lastFileUpdate": "2026-12-05T20:48:33.063185+00:00",
+      "lastFileUpdate": "2026-12-06T20:50:09.832419+00:00",
       "nextStep": "Keep the scheduled GitHub Action active; it will pick up newly published Gazette issues."
     },
     {
@@ -17,7 +17,7 @@
       "cadence": "Refresh when new CPVO Excel pulls are downloaded",
       "recordCount": 115141,
       "latestRecordDate": "2026-06-30",
-      "lastFileUpdate": "2026-12-05T20:48:20.442973+00:00",
+      "lastFileUpdate": "2026-12-06T20:50:01.720282+00:00",
       "nextStep": "Download new CPVO workbook exports for priority crops, then run scripts/import_cpvo_varieties.py."
     },
     {
@@ -26,7 +26,7 @@
       "cadence": "Rebuilt after USPTO or CPVO data changes",
       "recordCount": 12206,
       "latestRecordDate": "",
-      "lastFileUpdate": "2026-12-05T20:49:32.327024+00:00",
+      "lastFileUpdate": "2026-12-06T20:51:26.338732+00:00",
       "nextStep": "Review aliases in config/company_profiles.json as new breeders appear."
     },
     {
@@ -37,7 +37,7 @@
       "completedCount": 307,
       "partialCount": 167,
       "latestRecordDate": "",
-      "lastFileUpdate": "2026-12-05T21:02:42.013927+00:00",
+      "lastFileUpdate": "2026-12-06T21:03:49.204678+00:00",
       "nextStep": "Work the highest-priority unresolved companies and breeder affiliations, recording only source-backed findings."
     },
     {
@@ -48,7 +48,7 @@
       "verifiedCount": 96,
       "probableCount": 132,
       "latestRecordDate": "",
-      "lastFileUpdate": "2026-12-05T20:48:47.498943+00:00",
+      "lastFileUpdate": "2026-12-06T20:50:28.242597+00:00",
       "nextStep": "Verify review-queue relationships with official company, university, and registry sources; never infer blanket ownership from employment."
     }
   ],
