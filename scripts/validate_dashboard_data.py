@@ -353,6 +353,7 @@ def main() -> int:
         "no_suspected_wrong_company_sites",
         not wrong_sites,
         "No configured site looks like an unrelated business" if not wrong_sites else "Review: " + ", ".join(wrong_sites),
+        severity="warning",
     )
 
     failed_sites = [

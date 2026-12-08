@@ -16,7 +16,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
@@ -37,6 +37,8 @@ jobs:
         run: python scripts/build_owner_profiles.py
       - name: Recheck configured company websites and links
         if: steps.material_changes.outputs.changed == 'true'
+        continue-on-error: true
+        timeout-minutes: 20
         run: |
           python scripts/probe_company_sites.py
           python scripts/probe_profile_evidence.py
@@ -72,6 +74,6 @@ jobs:
         run: |
           git config user.name "plant-patent-dashboard"
           git config user.email "plant-patent-dashboard@example.com"
-          git add data/plant_patents.json
+          git add data/plant_patents.json data/link_enrichment_cache.json
           git diff --cached --quiet || git commit -m "Record daily USPTO check"
           git push

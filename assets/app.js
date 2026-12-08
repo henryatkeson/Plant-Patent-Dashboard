@@ -9,6 +9,8 @@ const state = {
   companyProfiles: [],
   targetPipeline: [],
   sourceStatus: null,
+  usptoGrantFeed: null,
+  usptoGrantCheckedAt: null,
   lastFocus: null,
 };
 
@@ -1014,6 +1016,10 @@ function renderLiveStatus() {
     els.liveStatus.innerHTML = `<p class="empty-state">Live source status will appear after the next refresh manifest is built.</p>`;
     return;
   }
+  const warnings = [...(state.usptoGrantFeed?.warnings || [])];
+  if (state.usptoGrantCheckedAt && Date.now() - Date.parse(state.usptoGrantCheckedAt) > 48 * 60 * 60 * 1000) {
+    warnings.push("No published USPTO refresh check in the last 48 hours");
+  }
   els.liveStatus.innerHTML = `
     <p class="live-strategy">${escapeHtml(state.sourceStatus.strategy || "")}</p>
     <div class="source-list">
@@ -1023,6 +1029,12 @@ function renderLiveStatus() {
             <strong>${escapeHtml(source.name)}</strong>
             <small>${escapeHtml(source.mode)} | ${escapeHtml(source.cadence)}</small>
             <small>Latest record: ${escapeHtml(formatDate(source.latestRecordDate) || "n/a")}</small>
+            ${source.name === "USPTO Official Gazette plant grants" && state.usptoGrantFeed?.latestVerifiedIssue
+              ? `<small>Latest verified Gazette issue: ${escapeHtml(formatDate(state.usptoGrantFeed.latestVerifiedIssue))}</small>`
+              : ""}
+            ${source.name === "USPTO Official Gazette plant grants" && warnings.length
+              ? `<small>Refresh warning: ${escapeHtml(warnings.join(". "))}</small>`
+              : ""}
           </span>
           <strong>${Number(source.recordCount || 0).toLocaleString()}</strong>
         </div>
@@ -1550,6 +1562,8 @@ async function init() {
   ]);
   if (!response.ok) throw new Error(`Could not load data: ${response.status}`);
   const payload = await response.json();
+  state.usptoGrantFeed = payload.metadata?.usptoGrantFeed || null;
+  state.usptoGrantCheckedAt = payload.metadata?.lastGrantRefresh || null;
   if (companyProfilesResponse && companyProfilesResponse.ok) {
     state.companyProfiles = await companyProfilesResponse.json();
   }

@@ -1,28 +1,28 @@
 {
   "metadata": {
     "title": "Dashboard Refresh Health",
-    "checkedAt": "2026-12-08T02:44:16.618958+00:00",
+    "checkedAt": "2026-12-08T14:34:32.561400+00:00",
     "status": "warning",
     "errorCount": 0,
     "warningCount": 2
   },
   "counts": {
-    "plantPatents": 3033,
+    "plantPatents": 3058,
     "cpvoRecords": 115141,
-    "ownerProfiles": 12206,
-    "breederAffiliations": 9258,
+    "ownerProfiles": 12216,
+    "breederAffiliations": 9260,
     "companyProfiles": 179,
     "manualAudits": 35,
     "webEvidenceProfiles": 485,
     "profileEvidenceLinks": 1419,
-    "webResearchRows": 12206
+    "webResearchRows": 12216
   },
   "checks": [
     {
       "name": "patent_dataset_present",
       "ok": true,
       "severity": "error",
-      "detail": "3,033 plant-patent rows"
+      "detail": "3,058 plant-patent rows"
     },
     {
       "name": "cpvo_dataset_present",
@@ -34,13 +34,13 @@
       "name": "owner_profiles_present",
       "ok": true,
       "severity": "error",
-      "detail": "12,206 owner profiles"
+      "detail": "12,216 owner profiles"
     },
     {
       "name": "breeder_affiliations_present",
       "ok": true,
       "severity": "error",
-      "detail": "9,258 breeder relationships"
+      "detail": "9,260 breeder relationships"
     },
     {
       "name": "breeder_affiliation_enums_valid",
@@ -88,13 +88,13 @@
       "name": "profile_audit_covers_every_owner",
       "ok": true,
       "severity": "error",
-      "detail": "12,206 audit rows for 12,206 owners"
+      "detail": "12,216 audit rows for 12,216 owners"
     },
     {
       "name": "web_research_covers_every_owner",
       "ok": true,
       "severity": "error",
-      "detail": "12,206 research rows for 12,206 owners"
+      "detail": "12,216 research rows for 12,216 owners"
     },
     {
       "name": "unique_company_profiles",
@@ -141,7 +141,7 @@
     {
       "name": "no_suspected_wrong_company_sites",
       "ok": true,
-      "severity": "error",
+      "severity": "warning",
       "detail": "No configured site looks like an unrelated business"
     },
     {
@@ -160,7 +160,7 @@
       "name": "research_status_totals_match",
       "ok": true,
       "severity": "error",
-      "detail": "Status totals 12,206; research rows 12,206"
+      "detail": "Status totals 12,216; research rows 12,216"
     }
   ]
 }

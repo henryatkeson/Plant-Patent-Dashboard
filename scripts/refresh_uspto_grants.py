@@ -8,7 +8,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
-from urllib.error import HTTPError, URLError
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 
@@ -16,15 +16,21 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA_PATH = ROOT / "data" / "plant_patents.json"
 KEYWORDS_PATH = ROOT / "config" / "crop_keywords.txt"
 OG_INDEX_URL = "https://www.uspto.gov/learning-and-resources/official-gazette/official-gazette-patents"
+OG_INDEX_ALTERNATE = f"{OG_INDEX_URL}?MURL=PatentsOfficialGazette"
+ISSUE_ROOT = r"https://patentsgazette\.uspto\.gov/week\d+"
+STALE_AFTER_DAYS = 10
 USER_AGENT = "PlantPatentDashboard/0.1 (+public USPTO data refresh)"
 
 
 def fetch_text(url: str) -> str:
     req = Request(url, headers={"User-Agent": USER_AGENT})
-    with urlopen(req, timeout=45) as response:
-        raw = response.read()
-        charset = response.headers.get_content_charset() or "utf-8"
-    return raw.decode(charset, errors="replace")
+    for attempt in range(3):
+        try:
+            with urlopen(req, timeout=12) as response:
+                return response.read().decode(response.headers.get_content_charset() or "utf-8", errors="replace")
+        except OSError as exc:
+            if attempt == 2 or (isinstance(exc, HTTPError) and exc.code < 500):
+                raise
 
 
 def clean_html(source: str) -> str:
@@ -43,39 +49,69 @@ def load_keywords() -> list[str]:
     return sorted(set(terms), key=len, reverse=True)
 
 
-def find_issues(limit: int) -> list[dict[str, str]]:
-    index = fetch_text(OG_INDEX_URL)
+def parse_index(index: str) -> list[dict[str, str]]:
     pattern = re.compile(
-        r'href="(?P<url>https://patentsgazette\.uspto\.gov/week\d+)"[^>]*>\s*(?P<date>[A-Za-z]+\s+\d{2},\s+\d{4})',
-        re.I,
+        rf"""<a\b[^>]*\bhref\s*=\s*["'](?P<url>{ISSUE_ROOT})(?:/index\.html?|/)?["'][^>]*>(?P<label>.*?)</a>""",
+        re.I | re.S,
     )
     issues = []
     for match in pattern.finditer(index):
-        url = match.group("url").rstrip("/")
-        date = datetime.strptime(match.group("date"), "%B %d, %Y").date().isoformat()
-        issues.append({"url": url, "date": date})
-    return issues[:limit]
+        try:
+            date = datetime.strptime(clean_html(match.group("label")), "%B %d, %Y").date().isoformat()
+        except ValueError:
+            continue
+        issues.append({"url": match.group("url"), "date": date})
+    return issues
+
+
+def issue_is_stale(issue_date: str, now: datetime) -> bool:
+    return not issue_date or (now.date() - datetime.fromisoformat(issue_date).date()).days > STALE_AFTER_DAYS
+
+
+def find_issues(limit: int, now: datetime) -> list[dict[str, str]]:
+    issues = {}
+    for url in (OG_INDEX_URL, OG_INDEX_ALTERNATE):
+        try:
+            for issue in parse_index(fetch_text(url)):
+                if issue["date"] <= now.date().isoformat():
+                    issues[issue["date"]] = issue
+        except OSError as exc:
+            print(f"Warning: could not read Gazette index: {exc}", file=sys.stderr)
+    return [issues[date] for date in sorted(issues, reverse=True)[:limit]]
 
 
 def parse_issue(issue: dict[str, str]) -> list[dict[str, str]]:
+    expected_date = issue["date"].replace("-", "")
     patent_page_url = f"{issue['url']}/OG/patent.html"
-    page = fetch_text(patent_page_url)
+    for url in (f"{patent_page_url}?issue={expected_date}", patent_page_url):
+        try:
+            return parse_issue_page(fetch_text(url), issue)
+        except (OSError, ValueError) as exc:
+            error = exc
+    raise ValueError(f"Could not verify Gazette issue {issue['date']}: {error}")
+
+
+def parse_issue_page(page: str, issue: dict[str, str]) -> list[dict[str, str]]:
     list_match = re.search(r'patentListString\s*=\s*"([^"]+)"', page)
-    folder_match = re.search(r'strHtmlFolder\s*=\s*"([^"]+)"', page)
+    folder_match = re.search(r'strHtmlFolder\s*=\s*"(html/\d+-\d+)"', page)
     issue_date_match = re.search(r'IssueDate\s*=\s*"(\d{8})"', page)
     if not (list_match and folder_match and issue_date_match):
-        return []
+        raise ValueError("missing patent list, issue date, or grant folder")
 
     folder = folder_match.group(1)
     issue_date = issue_date_match.group(1)
-    numbers = [part for part in list_match.group(1).split(",") if part.startswith("PP")]
+    if issue_date != issue["date"].replace("-", ""):
+        raise ValueError(f"page reports issue date {issue_date}")
+    numbers = [part.strip() for part in list_match.group(1).split(",")]
+    if any(number.startswith("PP") and not re.fullmatch(r"PP\d{5,7}", number) for number in numbers):
+        raise ValueError("unexpected plant patent number format")
     return [
         {
             "number": number,
             "issueDate": issue["date"],
             "detailUrl": f"{issue['url']}/OG/{folder}/US{number}-{issue_date}.html",
         }
-        for number in numbers
+        for number in numbers if number.startswith("PP")
     ]
 
 
@@ -85,7 +121,7 @@ def extract_between(text: str, start: str, end_pattern: str) -> str:
 
 
 def classify_crop(search_text: str, keywords: list[str]) -> str:
-    low = search_text.lower()
+    low = re.sub(r"\bgrapevines?\b", "grape", search_text.lower())
     for keyword in keywords:
         if re.search(rf"(?<![a-z]){re.escape(keyword)}(?![a-z])", low):
             return keyword
@@ -157,11 +193,18 @@ def parse_patent_detail(item: dict[str, str], keywords: list[str]) -> dict[str, 
 def fetch_patent_detail(item: dict[str, str]) -> dict[str, str] | None:
     try:
         html_source = fetch_text(item["detailUrl"])
-    except (HTTPError, URLError, TimeoutError) as exc:
-        print(f"Warning: could not fetch {item['detailUrl']}: {exc}", file=sys.stderr)
-        return None
+    except OSError as exc:
+        try:
+            html_source = fetch_text(f"{item['detailUrl']}?issue={item['issueDate'].replace('-', '')}")
+        except OSError:
+            print(f"Warning: could not fetch {item['detailUrl']}: {exc}", file=sys.stderr)
+            return None
 
     text = clean_html(html_source)
+    heading = re.search(r"\bUS\s+(PP[\d,]+)\s+P[123]\b", text, re.I)
+    if not heading or patent_key(heading.group(1)) != patent_key(item["number"]):
+        print(f"Warning: unexpected patent detail at {item['detailUrl']}", file=sys.stderr)
+        return None
     title_match = re.search(r"US\s+(PP[\d,]+)\s+\S+\s+(.*?)(?:\s+Latin Name:|\s+Varietal Denomination:|\s+[A-Z][A-Za-z .'-]+,\s+)", text)
     patent_display = title_match.group(1).replace(",", "") if title_match else item["number"]
     title = title_match.group(2).strip(" .") if title_match else ""
@@ -269,16 +312,31 @@ def refresh(issue_limit: int) -> int:
     enriched = 0
     checked = 0
 
-    for issue in find_issues(issue_limit):
-        for item in parse_issue(issue):
+    now = datetime.now(timezone.utc)
+    issues = find_issues(issue_limit, now)
+    metadata = payload.setdefault("metadata", {})
+    previous_feed = metadata.get("usptoGrantFeed") or {}
+    complete_issues = set(previous_feed.get("completeIssueDates") or [])
+    problems = []
+    for issue in issues:
+        if issue["date"] in complete_issues:
+            continue
+        try:
+            items = parse_issue(issue)
+        except ValueError as exc:
+            problems.append(str(exc))
+            continue
+        issue_complete = True
+        for item in items:
             checked += 1
             item_key = patent_key(item["number"])
             matching_rows = rows_by_patent.get(item_key, [])
             if matching_rows:
-                if all(row.get("sourceUrl") for row in matching_rows):
+                if all(row.get("sourceUrl") or row.get("gazetteUrl") for row in matching_rows):
                     continue
                 detail = fetch_patent_detail(item)
                 if not detail:
+                    issue_complete = False
                     continue
                 for row in matching_rows:
                     if merge_detail(row, item, detail):
@@ -292,8 +350,26 @@ def refresh(issue_limit: int) -> int:
                 existing_ids.add(record["id"])
                 rows_by_patent.setdefault(item_key, []).append(record)
                 added += 1
+            else:
+                issue_complete = False
+        if issue_complete:
+            complete_issues.add(issue["date"])
+        else:
+            problems.append(f"Some grant details could not be verified for {issue['date']}")
 
-    payload.setdefault("metadata", {})["lastGrantRefresh"] = datetime.now(timezone.utc).isoformat()
+    latest_issue = max(complete_issues, default="")
+    if not issues:
+        problems.append("No dated issues found in the USPTO Gazette index")
+    if issue_is_stale(latest_issue, now):
+        problems.append(f"No verified Gazette issue in the last {STALE_AFTER_DAYS} days")
+    metadata["usptoGrantFeed"] = {
+        "latestVerifiedIssue": latest_issue,
+        "completeIssueDates": sorted(complete_issues)[-52:],
+        "warnings": problems,
+    }
+    for problem in problems:
+        print(f"::warning title=USPTO Gazette::{problem}")
+    metadata["lastGrantRefresh"] = now.isoformat()
     payload["metadata"]["lastGrantRefreshChecked"] = checked
     payload["metadata"]["lastGrantRefreshAdded"] = added
     payload["metadata"]["lastGrantRefreshEnriched"] = enriched

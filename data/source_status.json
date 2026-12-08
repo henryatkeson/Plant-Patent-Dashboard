@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-08T02:44:14.931928+00:00",
+  "generatedAt": "2026-12-08T14:34:29.371933+00:00",
   "strategy": "USPTO Official Gazette refreshes automatically through GitHub Actions. CPVO is currently refreshed when new Variety Finder Excel exports are saved and imported. Owner profiles, internal research queues, and data-contract health checks are rebuilt after each data refresh.",
   "sources": [
     {
       "name": "USPTO Official Gazette plant grants",
       "mode": "automated",
       "cadence": "Daily check for weekly Gazette issues",
-      "recordCount": 3033,
-      "latestRecordDate": "2026-11-17",
-      "lastFileUpdate": "2026-12-08T02:28:38.006052+00:00",
+      "recordCount": 3058,
+      "latestRecordDate": "2026-12-08",
+      "lastFileUpdate": "2026-12-08T14:31:44.322738+00:00",
       "nextStep": "Keep the scheduled GitHub Action active; it will pick up newly published Gazette issues."
     },
     {
@@ -17,38 +17,38 @@
       "cadence": "Refresh when new CPVO Excel pulls are downloaded",
       "recordCount": 115141,
       "latestRecordDate": "2026-06-30",
-      "lastFileUpdate": "2026-12-08T02:28:21.495219+00:00",
+      "lastFileUpdate": "2026-12-08T14:26:02.420368+00:00",
       "nextStep": "Download new CPVO workbook exports for priority crops, then run scripts/import_cpvo_varieties.py."
     },
     {
       "name": "Owner / breeder sourcing profiles",
       "mode": "derived",
       "cadence": "Rebuilt after USPTO or CPVO data changes",
-      "recordCount": 12206,
+      "recordCount": 12216,
       "latestRecordDate": "",
-      "lastFileUpdate": "2026-12-08T02:29:28.347858+00:00",
+      "lastFileUpdate": "2026-12-08T14:34:15.581398+00:00",
       "nextStep": "Review aliases in config/company_profiles.json as new breeders appear."
     },
     {
       "name": "Company and breeder web research ledger",
       "mode": "continuous public-source review",
       "cadence": "Resumable evidence batches; known domains rechecked during QA passes",
-      "recordCount": 12206,
+      "recordCount": 12216,
       "completedCount": 307,
       "partialCount": 167,
       "latestRecordDate": "",
-      "lastFileUpdate": "2026-12-08T02:44:13.864640+00:00",
+      "lastFileUpdate": "2026-12-08T14:34:27.121279+00:00",
       "nextStep": "Work the highest-priority unresolved companies and breeder affiliations, recording only source-backed findings."
     },
     {
       "name": "Breeder affiliation graph",
       "mode": "derived relationship evidence",
       "cadence": "Rebuilt after USPTO or CPVO data changes",
-      "recordCount": 9258,
+      "recordCount": 9260,
       "verifiedCount": 96,
       "probableCount": 132,
       "latestRecordDate": "",
-      "lastFileUpdate": "2026-12-08T02:28:50.224951+00:00",
+      "lastFileUpdate": "2026-12-08T14:32:15.707043+00:00",
       "nextStep": "Verify review-queue relationships with official company, university, and registry sources; never infer blanket ownership from employment."
     }
   ],

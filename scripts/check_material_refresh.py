@@ -10,6 +10,13 @@ import subprocess
 from pathlib import Path
 
 
+def material_records(payload: dict) -> list[dict]:
+    return [
+        {key: value for key, value in row.items() if key not in {"updatedAt", "verifiedAt"}}
+        for row in payload.get("records", [])
+    ]
+
+
 def load_json(text: str) -> dict:
     value = json.loads(text)
     if not isinstance(value, dict):
@@ -27,7 +34,7 @@ def records_changed(base_ref: str, path: Path) -> bool:
     )
     before = load_json(previous.stdout)
     after = load_json(path.read_text(encoding="utf-8"))
-    return before.get("records", []) != after.get("records", [])
+    return material_records(before) != material_records(after)
 
 
 def main() -> int:
