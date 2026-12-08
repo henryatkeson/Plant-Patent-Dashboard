@@ -4,16 +4,23 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
-from datetime import date, datetime
+from datetime import date, datetime, timezone
+from hashlib import sha256
 import json
 from pathlib import Path
 import re
+from tempfile import TemporaryDirectory
+from urllib.request import Request, urlopen
+from zipfile import BadZipFile
 
 from openpyxl import load_workbook
+from openpyxl.utils.exceptions import InvalidFileException
 
 
 DATA_PATH = Path(__file__).resolve().parents[1] / "data" / "plant_patents.json"
 REPORT_URL = "https://www.ams.usda.gov/services/plant-variety-protection/application-status"
+WORKBOOK_URL = "https://www.ams.usda.gov/sites/default/files/media/USPVPApplicationStatusReport.xlsx"
+MAX_DOWNLOAD_BYTES = 20 * 1024 * 1024
 SOURCE = "USDA PVPO Application Status Report"
 KIND = "USDA PVPA/PVP"
 
@@ -108,15 +115,18 @@ def read_report(path: Path, since: date) -> list[dict]:
         workbook.close()
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("workbook", type=Path)
-    parser.add_argument("--since", type=date.fromisoformat, default=date(2006, 12, 8))
-    args = parser.parse_args()
-    official = read_report(args.workbook, args.since)
-    payload = json.loads(DATA_PATH.read_text(encoding="utf-8"))
+def apply_report(payload: dict, official: list[dict], since: date, *, automatic: bool) -> None:
     numbers = {row["applicationNumber"] for row in official}
     previous = payload["records"]
+    prior_official = {row["applicationNumber"]: row for row in previous if row.get("source") == SOURCE}
+    missing = prior_official.keys() - numbers
+    if automatic and missing:
+        raise ValueError(f"USDA report omitted {len(missing):,} existing applications. Review the report before replacing the snapshot.")
+    metadata = payload["metadata"].setdefault("usdaPvp", {})
+    metadata.update(coverageStart=since.isoformat(), recordCount=len(official), sourceUrl=REPORT_URL)
+    if prior_official == {row["applicationNumber"]: row for row in official}:
+        print(f"USDA record content unchanged ({len(official):,} records).")
+        return
     remaining = [
         row for row in previous if row.get("source") != SOURCE
         and not (row.get("sourceKind") == KIND and pvp_number(row.get("primarySource")) in numbers)
@@ -124,17 +134,69 @@ def main() -> None:
     records = sorted(remaining + official, key=lambda row: row.get("date") or "", reverse=True)
     payload["records"] = records
     payload["metadata"]["recordCount"] = len(records)
-    payload["metadata"]["usdaPvp"] = {
-        "coverageStart": args.since.isoformat(),
-        "recordCount": len(official),
-        "sourceUrl": REPORT_URL,
-    }
-    temp = DATA_PATH.with_suffix(".tmp")
-    temp.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    temp.replace(DATA_PATH)
+    metadata["lastImportedAt"] = datetime.now(timezone.utc).isoformat()
     print(f"Imported {len(official):,} USDA records, replacing {len(previous) - len(remaining):,} prior rows.")
     print(Counter(row["status"] for row in official))
 
 
+def save_payload(payload: dict) -> None:
+    temp = DATA_PATH.with_suffix(".tmp")
+    temp.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    temp.replace(DATA_PATH)
+
+
+def download_report() -> bytes:
+    request = Request(WORKBOOK_URL, headers={"User-Agent": "VarietyRightsDashboard/1.0"})
+    with urlopen(request, timeout=30) as response:
+        content = response.read(MAX_DOWNLOAD_BYTES + 1)
+    if len(content) > MAX_DOWNLOAD_BYTES or not content.startswith(b"PK\x03\x04"):
+        raise ValueError("USDA download was not the expected Excel workbook")
+    return content
+
+
+def refresh_from_usda(payload: dict, since: date) -> bool:
+    metadata = payload["metadata"].setdefault("usdaPvp", {})
+    checked_at = datetime.now(timezone.utc).isoformat()
+    try:
+        content = download_report()
+        digest = sha256(content).hexdigest()
+        if digest != metadata.get("workbookSha256") or metadata.get("coverageStart") != since.isoformat():
+            with TemporaryDirectory() as directory:
+                path = Path(directory) / "usda-pvp.xlsx"
+                path.write_bytes(content)
+                apply_report(payload, read_report(path, since), since, automatic=True)
+            metadata["workbookSha256"] = digest
+        else:
+            print("USDA workbook unchanged.")
+    except (OSError, ValueError, BadZipFile, InvalidFileException) as exc:
+        metadata["checkStatus"] = "failed"
+        metadata["lastCheckedAt"] = checked_at
+        print(f"::warning title=USDA PVP refresh::{exc}")
+        return False
+    metadata.update(lastCheckedAt=checked_at, lastSuccessfulCheckAt=checked_at, checkStatus="ok")
+    return True
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("workbook", type=Path, nargs="?")
+    source.add_argument("--download", action="store_true", help="Fetch the official monthly USDA report.")
+    parser.add_argument("--since", type=date.fromisoformat)
+    args = parser.parse_args()
+    payload = json.loads(DATA_PATH.read_text(encoding="utf-8"))
+    metadata = payload["metadata"].get("usdaPvp", {})
+    since = args.since or date.fromisoformat(metadata.get("coverageStart") or "2006-12-08")
+    if args.download:
+        success = refresh_from_usda(payload, since)
+        save_payload(payload)
+        return 0 if success else 1
+    apply_report(payload, read_report(args.workbook, since), since, automatic=False)
+    # Force the next automated check to verify any manually imported snapshot.
+    payload["metadata"]["usdaPvp"].pop("workbookSha256", None)
+    save_payload(payload)
+    return 0
+
+
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

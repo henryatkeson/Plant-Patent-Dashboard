@@ -55,7 +55,7 @@ def main() -> int:
 
     payload = {
         "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
-        "strategy": "USPTO grants refresh through GitHub Actions. USDA PVP and CPVO Variety Finder records are refreshed from their respective workbook exports.",
+        "strategy": "GitHub Actions checks USPTO grants and the USDA PVP report daily. CPVO Variety Finder still uses workbook imports.",
         "sources": [
             {
                 "name": "USPTO Official Gazette plant grants",
@@ -68,11 +68,11 @@ def main() -> int:
             },
             {
                 "name": "USDA Plant Variety Protection",
-                "mode": "manual import",
-                "cadence": "USDA publishes the application-status report monthly",
+                "mode": "automated",
+                "cadence": "Daily check for the monthly USDA report",
                 "recordCount": len(usda_records),
                 "latestRecordDate": latest_date(usda_records),
-                "nextStep": "Import the latest USDA PVPO report with scripts/import_usda_pvp.py.",
+                "nextStep": "GitHub Actions imports changes from the public USDA report.",
             },
             {
                 "name": "CPVO Variety Finder exports",
@@ -86,7 +86,7 @@ def main() -> int:
             {
                 "name": "Owner / breeder sourcing profiles",
                 "mode": "derived",
-                "cadence": "Rebuilt after USPTO or CPVO data changes",
+                "cadence": "Rebuilt after USPTO, USDA, or CPVO data changes",
                 "recordCount": owner_payload.get("metadata", {}).get("recordCount", 0),
                 "latestRecordDate": "",
                 "lastFileUpdate": file_timestamp(owner_path),
@@ -106,7 +106,7 @@ def main() -> int:
             {
                 "name": "Breeder affiliation graph",
                 "mode": "derived relationship evidence",
-                "cadence": "Rebuilt after USPTO or CPVO data changes",
+                "cadence": "Rebuilt after USPTO, USDA, or CPVO data changes",
                 "recordCount": affiliation_payload.get("metadata", {}).get("recordCount", 0),
                 "verifiedCount": affiliation_payload.get("metadata", {}).get("verifiedRelationshipCount", 0),
                 "probableCount": affiliation_payload.get("metadata", {}).get("probableRelationshipCount", 0),

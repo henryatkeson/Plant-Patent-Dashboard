@@ -45,7 +45,9 @@ Run it once per day. The USPTO Official Gazette is weekly, but daily checks are 
 
 ## USDA Plant Variety Protection
 
-Download the public [USDA PVPO Application Status Report](https://www.ams.usda.gov/services/plant-variety-protection/application-status), then run `python scripts/import_usda_pvp.py path/to/report.xlsx`. The default window includes fruit, tree nut, and vegetable applications filed or certificates issued on or after December 8, 2006. Use `--since YYYY-MM-DD` to override the start. Rebuild the affiliation graph, owner profiles, profile audit, web research queue, and source status after importing. The import is manual and the USDA report is published monthly. Applicant names are sourcing evidence.
+The daily GitHub Actions workflow checks the public [USDA PVPO Application Status Report](https://www.ams.usda.gov/services/plant-variety-protection/application-status), which USDA publishes monthly. Changed USDA records trigger the same rebuild and validation steps as new USPTO records. A failed download or an incomplete workbook leaves the last good USDA snapshot in place.
+
+For a manual import, install `openpyxl` and run `python scripts/import_usda_pvp.py path/to/report.xlsx`. The coverage starts on December 8, 2006 and includes fruit, tree nut, and vegetable applications filed or certificates issued from that date. Use `--since YYYY-MM-DD` to override the start. Rebuild the affiliation graph, owner profiles, profile audit, web research queue, and source status after a manual import. Applicant names are sourcing evidence.
 
 ## CPVO Variety Finder
 

@@ -11,6 +11,7 @@ const state = {
   sourceStatus: null,
   usptoGrantFeed: null,
   usptoGrantCheckedAt: null,
+  usdaPvp: null,
   lastFocus: null,
 };
 
@@ -1019,6 +1020,20 @@ function renderSources(rows) {
   }
 }
 
+function renderUsdaCheckStatus() {
+  const info = state.usdaPvp;
+  const checked = formatEasternTimestamp(info?.lastCheckedAt);
+  const imported = formatEasternTimestamp(info?.lastImportedAt);
+  const lastGoodCheck = formatEasternTimestamp(info?.lastSuccessfulCheckAt);
+  const stale = info?.lastCheckedAt && Date.now() - Date.parse(info.lastCheckedAt) > 48 * 60 * 60 * 1000;
+  return `
+    <small>${checked ? `Last checked ${escapeHtml(checked)}` : "Awaiting first automated check"}</small>
+    ${imported ? `<small>Last import ${escapeHtml(imported)}</small>` : ""}
+    ${info?.checkStatus === "failed" ? `<small>Latest check failed. Showing the last available USDA data.${lastGoodCheck ? ` Last successful check ${escapeHtml(lastGoodCheck)}.` : ""}</small>` : ""}
+    ${stale ? "<small>No published USDA check in the last 48 hours.</small>" : ""}
+  `;
+}
+
 function renderLiveStatus() {
   if (!els.liveStatus) return;
   if (!state.sourceStatus?.sources?.length) {
@@ -1038,6 +1053,7 @@ function renderLiveStatus() {
             <strong>${escapeHtml(source.name)}</strong>
             <small>${escapeHtml(source.mode)} | ${escapeHtml(source.cadence)}</small>
             <small>Latest record: ${escapeHtml(formatDate(source.latestRecordDate) || "n/a")}</small>
+            ${source.name === "USDA Plant Variety Protection" ? renderUsdaCheckStatus() : ""}
             ${source.name === "USPTO Official Gazette plant grants" && state.usptoGrantFeed?.latestVerifiedIssue
               ? `<small>Latest verified Gazette issue: ${escapeHtml(formatDate(state.usptoGrantFeed.latestVerifiedIssue))}</small>`
               : ""}
@@ -1578,6 +1594,7 @@ async function init() {
   const payload = await response.json();
   state.usptoGrantFeed = payload.metadata?.usptoGrantFeed || null;
   state.usptoGrantCheckedAt = payload.metadata?.lastGrantRefresh || null;
+  state.usdaPvp = payload.metadata?.usdaPvp || null;
   if (companyProfilesResponse && companyProfilesResponse.ok) {
     state.companyProfiles = await companyProfilesResponse.json();
   }
