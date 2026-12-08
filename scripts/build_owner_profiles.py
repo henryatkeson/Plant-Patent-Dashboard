@@ -257,6 +257,18 @@ def load_records(path: Path) -> list[dict[str, Any]]:
     return payload.get("records", [])
 
 
+def load_sourcing_records() -> list[dict[str, Any]]:
+    patents = load_records(PATENT_PATH)
+    usda_numbers = {row["applicationNumber"] for row in patents if row.get("source") == "USDA PVPO Application Status Report"}
+    return patents + [
+        row for row in load_records(CPVO_PATH)
+        if not (
+            row.get("country") == "US" and row.get("registerType") == "PBR"
+            and str(row.get("applicationNumber") or "").split("_", 1)[0].zfill(9) in usda_numbers
+        )
+    ]
+
+
 def load_company_profiles() -> list[dict[str, Any]]:
     if not COMPANY_PROFILE_PATH.exists():
         return []
@@ -831,7 +843,18 @@ def is_us_plant_patent(row: dict[str, Any]) -> bool:
     return "issued plant patent" in source_kind or clean_text(row.get("patentNumber")).upper().startswith("PP")
 
 
+def is_protected_record(row: dict[str, Any]) -> bool:
+    if row.get("source") == "USDA PVPO Application Status Report":
+        return bool(parse_date(row.get("grantDate")))
+    return is_us_plant_patent(row) or (
+        "plant breeders" in clean_text(row.get("sourceKind")).lower()
+        and clean_text(row.get("registerType")).upper() == "PBR"
+    )
+
+
 def is_relevant_sourcing_crop(row: dict[str, Any]) -> bool:
+    if row.get("source") == "USDA PVPO Application Status Report":
+        return True
     crop = clean_text(row.get("crop")).lower()
     if not crop or "ornamental" in crop:
         return False
@@ -839,6 +862,12 @@ def is_relevant_sourcing_crop(row: dict[str, Any]) -> bool:
 
 
 def expiration_date(row: dict[str, Any]) -> tuple[str, str]:
+    if row.get("source") == "USDA PVPO Application Status Report":
+        issued = parse_date(row.get("grantDate"))
+        years = row.get("protectionYears")
+        if row.get("status") == "Certificate Issued" and issued and years in (20, 25):
+            return add_years(issued, years).isoformat(), f"USDA PVP: estimated {years} years from issuance"
+        return "", ""
     if is_us_plant_patent(row):
         filed = parse_date(row.get("filedDateText")) or parse_date(row.get("applicationDate"))
         if filed:
@@ -877,7 +906,9 @@ def owner_candidates(row: dict[str, Any], alias_map: dict[str, str]) -> list[tup
             if rule["pattern"].search(haystack):
                 add_candidate(rule["canonicalName"], "Program lineage", "medium")
 
-    if is_cpvo(row):
+    if row.get("source") == "USDA PVPO Application Status Report":
+        add_from_value(row.get("applicant", ""), "USDA PVP applicant", "medium")
+    elif is_cpvo(row):
         add_from_value(row.get("breeders", ""), "CPVO breeder", "medium")
     else:
         add_from_value(row.get("assignee", ""), "Patent assignee", "high")
@@ -1466,11 +1497,7 @@ def summarize_rollup_records(
         } - {""}:
             inventor_counts[inventor] += 1
 
-        source_kind = clean_text(row.get("sourceKind")).lower()
-        protected = is_us_plant_patent(row) or (
-            "plant breeders" in source_kind and clean_text(row.get("registerType")).upper() == "PBR"
-        )
-        if not protected:
+        if not is_protected_record(row):
             continue
         metrics["protectedIpCount"] += 1
         owner_scoped = "Patent assignee" in roles
@@ -1869,9 +1896,7 @@ def build_profiles(records: list[dict[str, Any]]) -> list[dict[str, Any]]:
             for inventor in inventor_names:
                 profile["namedInventors"][inventor] += 1
 
-            source_kind = clean_text(row.get("sourceKind")).lower()
-            is_protected = is_us_plant_patent(row) or ("plant breeders" in source_kind and clean_text(row.get("registerType")).upper() == "PBR")
-            if is_protected:
+            if is_protected_record(row):
                 profile["protectedIpCount"] += 1
                 owner_scoped = owner_role == "Patent assignee"
                 if owner_scoped:
@@ -2112,7 +2137,7 @@ def write_profiles(profiles: list[dict[str, Any]]) -> None:
 
 
 def main() -> int:
-    records = load_records(PATENT_PATH) + load_records(CPVO_PATH)
+    records = load_sourcing_records()
     profiles = build_profiles(records)
     write_profiles(profiles)
     print(f"Wrote {OUTPUT_PATH} with {len(profiles):,} owner profiles.")

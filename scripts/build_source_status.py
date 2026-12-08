@@ -42,6 +42,11 @@ def main() -> int:
     research_path = DATA_DIR / "web_research_queue.json"
     affiliation_path = DATA_DIR / "breeder_affiliations.json"
     plant_records = records_from(plant_path)
+    usda_records = [row for row in plant_records if row.get("source") == "USDA PVPO Application Status Report"]
+    patent_records = [
+        row for row in plant_records
+        if row.get("sourceKind") == "Issued plant patent" and row.get("patentNumber") and row.get("issueDate")
+    ]
     cpvo_records = records_from(cpvo_path)
     owner_payload = load_json(owner_path)
     research_payload = load_json(research_path)
@@ -50,16 +55,24 @@ def main() -> int:
 
     payload = {
         "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
-        "strategy": "USPTO Official Gazette refreshes automatically through GitHub Actions. CPVO is currently refreshed when new Variety Finder Excel exports are saved and imported. Owner profiles, internal research queues, and data-contract health checks are rebuilt after each data refresh.",
+        "strategy": "USPTO grants refresh through GitHub Actions. USDA PVP and CPVO Variety Finder records are refreshed from their respective workbook exports.",
         "sources": [
             {
                 "name": "USPTO Official Gazette plant grants",
                 "mode": "automated",
                 "cadence": "Daily check for weekly Gazette issues",
-                "recordCount": len(plant_records),
-                "latestRecordDate": latest_date(plant_records),
+                "recordCount": len(patent_records),
+                "latestRecordDate": max((row["issueDate"] for row in patent_records), default=""),
                 "lastFileUpdate": file_timestamp(plant_path),
                 "nextStep": "Keep the scheduled GitHub Action active; it will pick up newly published Gazette issues.",
+            },
+            {
+                "name": "USDA Plant Variety Protection",
+                "mode": "manual import",
+                "cadence": "USDA publishes the application-status report monthly",
+                "recordCount": len(usda_records),
+                "latestRecordDate": latest_date(usda_records),
+                "nextStep": "Import the latest USDA PVPO report with scripts/import_usda_pvp.py.",
             },
             {
                 "name": "CPVO Variety Finder exports",

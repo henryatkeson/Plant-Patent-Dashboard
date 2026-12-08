@@ -43,6 +43,10 @@ python scripts/refresh_uspto_grants.py --issues 8
 
 Run it once per day. The USPTO Official Gazette is weekly, but daily checks are harmless and make the dashboard pick up new issues as soon as they appear.
 
+## USDA Plant Variety Protection
+
+Download the public [USDA PVPO Application Status Report](https://www.ams.usda.gov/services/plant-variety-protection/application-status), then run `python scripts/import_usda_pvp.py path/to/report.xlsx`. The default window includes fruit, tree nut, and vegetable applications filed or certificates issued on or after December 8, 2006. Use `--since YYYY-MM-DD` to override the start. Rebuild the affiliation graph, owner profiles, profile audit, web research queue, and source status after importing. The import is manual and the USDA report is published monthly. Applicant names are sourcing evidence.
+
 ## CPVO Variety Finder
 
 The dashboard imports CPVO Variety Finder workbook exports with `scripts/import_cpvo_varieties.py`. The importer reads every `*CPOV Varieties.xlsx` workbook saved in the parent `Patent Dashboard` folder, dedupes overlapping records, and writes the combined dataset to `data/cpvo_varieties.json`. Register types are grouped as protected IP (`PBR`, `PLP`), official listings (`NLI`, `FRU`), commercial listings (`COM`), and other/unclear (`ZZZ`).

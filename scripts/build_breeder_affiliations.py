@@ -410,7 +410,7 @@ def write_outputs(payload: dict[str, Any]) -> None:
 
 
 def main() -> None:
-    records = profiles.load_records(profiles.PATENT_PATH) + profiles.load_records(profiles.CPVO_PATH)
+    records = profiles.load_sourcing_records()
     payload = build_affiliations(records)
     write_outputs(payload)
     metadata = payload["metadata"]

@@ -617,7 +617,12 @@ function isCpvoRecord(row) {
   return normalize(row.source).includes("cpvo") || normalize(row.sourceKind).includes("cpvo");
 }
 
+function isUsdaPvpReport(row) {
+  return row.source === "USDA PVPO Application Status Report";
+}
+
 function isRelevantLatestRecord(row) {
+  if (isUsdaPvpReport(row)) return true;
   const crop = normalize(row.crop);
   const cropFocus = normalize(row.cropFocus);
   const combined = normalize([row.crop, row.title, row.notes, row.speciesLatinName].join(" "));
@@ -651,6 +656,7 @@ function patentLookupUrl(row) {
 }
 
 function patentLookupLabel(row) {
+  if (isUsdaPvpReport(row)) return "Open USDA status report";
   if (isCpvoRecord(row)) return "Open CPVO Variety Finder";
   if (row.sourceUrl) return "Open verified source";
   const source = [row.primarySource, row.patentNumber, row.publicationNumber, row.id].filter(Boolean).join(" ");
@@ -660,6 +666,7 @@ function patentLookupLabel(row) {
 }
 
 function sourceLabel(row) {
+  if (isUsdaPvpReport(row)) return "USDA PVPO";
   if (isCpvoRecord(row)) return row.registerGroup || "CPVO";
   if (row.sourceUrl) return "Verified link";
   if (patentLookupUrl(row)) return "Generated lookup";
@@ -823,6 +830,8 @@ function applyFilters() {
       row.primarySource,
       row.breeders,
       row.assignee,
+      row.applicant,
+      row.applicationNumber,
       row.inventors,
       row.notes,
       row.country,
@@ -968,7 +977,7 @@ function renderLatest(rows) {
     const sourceMarkup = sourceUrl
       ? `<a href="${escapeHtml(sourceUrl)}" target="_blank" rel="noopener">${escapeHtml(sourceText)}</a>`
       : escapeHtml(sourceText);
-    const owner = displayText(row.assignee || row.breeders || row.inventors || "");
+    const owner = displayText(row.assignee || row.applicant || row.breeders || row.inventors || "");
     const card = document.createElement("article");
     card.className = "latest-card";
     card.tabIndex = 0;
@@ -1191,7 +1200,7 @@ function renderTable(rows) {
       ? `<a href="${escapeHtml(sourceUrl)}" target="_blank" rel="noopener">${escapeHtml(displayText(row.primarySource || row.patentNumber, "Source unknown"))}</a>`
       : `${escapeHtml(displayText(row.primarySource || row.patentNumber, "Source unknown"))}`;
     const subtitle = [row.tradeName, row.title && row.title !== title ? row.title : ""].filter(Boolean).map((value) => displayText(value)).join(" | ");
-    const owner = displayText(row.assignee || row.breeders || row.inventors || "");
+    const owner = displayText(row.assignee || row.applicant || row.breeders || row.inventors || "");
     const status = displayText(row.status || row.sourceKind || "");
     const tr = document.createElement("tr");
     tr.dataset.recordKey = row.__key;
@@ -1273,9 +1282,10 @@ function openRecordDrawer(recordKey) {
 
   const title = displayText(row.cultivar || row.title || row.tradeName, "Patent record");
   const sourceText = displayText(row.primarySource || row.patentNumber || row.publicationNumber || row.sourceKind, "Source unknown");
-  const owner = detailValue(row, ["assignee", "breeders", "inventors"]);
+  const owner = detailValue(row, ["assignee", "applicant", "breeders", "inventors"]);
   const matchedCompanies = companyProfilesForText([
     row.assignee,
+    row.applicant,
     row.breeders,
     row.inventors,
     row.title,
@@ -1313,19 +1323,23 @@ function openRecordDrawer(recordKey) {
       ${renderDetailItem("Country", row.country)}
       ${renderDetailItem("Species class", row.speciesClass)}
       ${renderDetailItem("Species latin name", row.speciesLatinName)}
-      ${renderDetailItem("Assignee / breeder", owner)}
+      ${renderDetailItem(isUsdaPvpReport(row) ? "Applicant of record" : "Assignee / breeder", owner)}
       ${renderDetailItem("Breeder reference", row.breederReference)}
       ${renderDetailItem("Inventors", row.inventors && row.inventors !== owner ? row.inventors : "")}
       ${renderDetailItem("Application number", row.applicationNumber)}
       ${renderDetailItem("Application date", row.applicationDate || row.filedDateText)}
       ${renderDetailItem("Grant / registration date", row.grantDate)}
+      ${renderDetailItem("Status date", row.statusDate)}
+      ${renderDetailItem("Protection term (years)", row.protectionYears)}
       ${renderDetailItem("Denomination status", row.denominationStatus)}
       ${renderDetailItem("List", row.list)}
       ${renderDetailItem("Notes", row.notes)}
     </div>
     ${renderCompanyCards(matchedCompanies)}
     <p class="detail-note">
-      ${isCpvo
+      ${isUsdaPvpReport(row)
+        ? "The USDA monthly report lists the applicant, application date, and certificate status. The source link opens the report download page."
+        : isCpvo
         ? "This record comes from the CPVO Variety Finder export. The button above opens the CPVO search site; the row-specific details are stored in the dashboard data from the Excel export."
         : row.sourceUrl
         ? "This record has a verified source link from the dashboard data. The button above opens the patent or source page in a new tab."
@@ -1578,7 +1592,13 @@ async function init() {
     const cpvoVarietiesPayload = await cpvoVarietiesResponse.json();
     state.cpvoVarieties = cpvoVarietiesPayload.records || [];
   }
-  state.records = [...(payload.records || []), ...state.cpvoVarieties]
+  const plantRecords = payload.records || [];
+  const usdaNumbers = new Set(plantRecords.filter(isUsdaPvpReport).map((row) => row.applicationNumber));
+  const cpvoRecords = state.cpvoVarieties.filter((row) => !(
+    row.country === "US" && row.registerType === "PBR"
+    && usdaNumbers.has(String(row.applicationNumber || "").split("_", 1)[0].padStart(9, "0"))
+  ));
+  state.records = [...plantRecords, ...cpvoRecords]
     .map((row, index) => ({ ...row, __key: `${index}-${row.id || row.primarySource || row.cultivar || "record"}` }))
     .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
   state.byKey = new Map(state.records.map((row) => [row.__key, row]));

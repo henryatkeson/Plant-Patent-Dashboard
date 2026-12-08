@@ -11,6 +11,24 @@ SPEC.loader.exec_module(MODULE)
 
 
 class OwnerProfileTests(unittest.TestCase):
+    def test_usda_pvp_uses_issuance_and_keeps_applicant_separate(self):
+        row = {
+            "source": "USDA PVPO Application Status Report",
+            "sourceKind": "USDA PVPA/PVP",
+            "applicant": "Example Seeds LLC",
+            "applicationDate": "2024-12-13",
+            "grantDate": "2026-01-16",
+            "status": "Certificate Issued",
+            "protectionYears": 20,
+        }
+        self.assertFalse(MODULE.is_us_plant_patent(row))
+        self.assertTrue(MODULE.is_protected_record(row))
+        self.assertEqual(MODULE.expiration_date(row)[0], "2046-01-16")
+        self.assertEqual(MODULE.owner_candidates(row, {})[0][1], "USDA PVP applicant")
+        row.update(grantDate="", status="Application Pending")
+        self.assertFalse(MODULE.is_protected_record(row))
+        self.assertEqual(MODULE.expiration_date(row), ("", ""))
+
     def test_person_entity_classification_uses_legal_tokens_not_substrings(self):
         self.assertTrue(MODULE.looks_individual("Kostrikin Ivan ALEKSANDROVICh"))
         self.assertTrue(MODULE.looks_individual("Meleshko Larysa Fedorivna"))
