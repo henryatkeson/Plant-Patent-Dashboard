@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-08T19:12:45.685073+00:00",
+  "generatedAt": "2026-12-16T06:18:39.956277+00:00",
   "strategy": "GitHub Actions checks USPTO grants and the USDA PVP report daily. CPVO Variety Finder still uses workbook imports.",
   "sources": [
     {
       "name": "USPTO Official Gazette plant grants",
       "mode": "automated",
       "cadence": "Daily check for weekly Gazette issues",
-      "recordCount": 2325,
-      "latestRecordDate": "2026-12-08",
-      "lastFileUpdate": "2026-12-08T19:12:40.572951+00:00",
+      "recordCount": 2339,
+      "latestRecordDate": "2026-12-15",
+      "lastFileUpdate": "2026-12-16T06:04:05.354392+00:00",
       "nextStep": "Keep the scheduled GitHub Action active; it will pick up newly published Gazette issues."
     },
     {
@@ -25,27 +25,27 @@
       "cadence": "Refresh when new CPVO Excel pulls are downloaded",
       "recordCount": 115141,
       "latestRecordDate": "2026-06-30",
-      "lastFileUpdate": "2026-12-08T19:09:54.957906+00:00",
+      "lastFileUpdate": "2026-12-16T06:04:01.730331+00:00",
       "nextStep": "Download new CPVO workbook exports for priority crops, then run scripts/import_cpvo_varieties.py."
     },
     {
       "name": "Owner / breeder sourcing profiles",
       "mode": "derived",
       "cadence": "Rebuilt after USPTO, USDA, or CPVO data changes",
-      "recordCount": 12360,
+      "recordCount": 12363,
       "latestRecordDate": "",
-      "lastFileUpdate": "2026-12-08T19:09:55.277953+00:00",
+      "lastFileUpdate": "2026-12-16T06:05:33.373479+00:00",
       "nextStep": "Review aliases in config/company_profiles.json as new breeders appear."
     },
     {
       "name": "Company and breeder web research ledger",
       "mode": "continuous public-source review",
       "cadence": "Resumable evidence batches; known domains rechecked during QA passes",
-      "recordCount": 12360,
+      "recordCount": 12363,
       "completedCount": 307,
       "partialCount": 167,
       "latestRecordDate": "",
-      "lastFileUpdate": "2026-12-08T19:09:56.122723+00:00",
+      "lastFileUpdate": "2026-12-16T06:18:38.260812+00:00",
       "nextStep": "Work the highest-priority unresolved companies and breeder affiliations, recording only source-backed findings."
     },
     {
@@ -56,7 +56,7 @@
       "verifiedCount": 96,
       "probableCount": 132,
       "latestRecordDate": "",
-      "lastFileUpdate": "2026-12-08T19:09:54.268790+00:00",
+      "lastFileUpdate": "2026-12-16T06:04:26.498324+00:00",
       "nextStep": "Verify review-queue relationships with official company, university, and registry sources; never infer blanket ownership from employment."
     }
   ],

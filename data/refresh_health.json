@@ -1,28 +1,28 @@
 {
   "metadata": {
     "title": "Dashboard Refresh Health",
-    "checkedAt": "2026-12-08T18:43:31.755185+00:00",
+    "checkedAt": "2026-12-16T06:18:42.689908+00:00",
     "status": "warning",
     "errorCount": 0,
     "warningCount": 2
   },
   "counts": {
-    "plantPatents": 4829,
+    "plantPatents": 4843,
     "cpvoRecords": 115141,
-    "ownerProfiles": 12360,
+    "ownerProfiles": 12363,
     "breederAffiliations": 9213,
     "companyProfiles": 179,
     "manualAudits": 35,
     "webEvidenceProfiles": 485,
     "profileEvidenceLinks": 1419,
-    "webResearchRows": 12360
+    "webResearchRows": 12363
   },
   "checks": [
     {
       "name": "patent_dataset_present",
       "ok": true,
       "severity": "error",
-      "detail": "4,829 plant-patent rows"
+      "detail": "4,843 plant-patent rows"
     },
     {
       "name": "cpvo_dataset_present",
@@ -34,7 +34,7 @@
       "name": "owner_profiles_present",
       "ok": true,
       "severity": "error",
-      "detail": "12,360 owner profiles"
+      "detail": "12,363 owner profiles"
     },
     {
       "name": "breeder_affiliations_present",
@@ -88,13 +88,13 @@
       "name": "profile_audit_covers_every_owner",
       "ok": true,
       "severity": "error",
-      "detail": "12,360 audit rows for 12,360 owners"
+      "detail": "12,363 audit rows for 12,363 owners"
     },
     {
       "name": "web_research_covers_every_owner",
       "ok": true,
       "severity": "error",
-      "detail": "12,360 research rows for 12,360 owners"
+      "detail": "12,363 research rows for 12,363 owners"
     },
     {
       "name": "unique_company_profiles",
@@ -148,19 +148,19 @@
       "name": "configured_sites_reachable",
       "ok": false,
       "severity": "warning",
-      "detail": "Unreachable: Van Well Nursery, Sweet Darling Sales, Inc., SERIDA, Cornell University, Dalival / IFO, Seminis Vegetable Seeds, Queensland DPI Fruit Breeding, Chinese Academy of Sciences Kiwifruit Programs, Sichuan Provincial Academy / Mingzhang Kiwifruit, Citrogold Pty Ltd, Embrapa Grape and Wine"
+      "detail": "Unreachable: Frutaria Innovation, Van Well Nursery, Sweet Darling Sales, Inc., SERIDA, Cornell University, Queensland DPI Fruit Breeding, Chinese Academy of Sciences Kiwifruit Programs, Sichuan Provincial Academy / Mingzhang Kiwifruit, Citrogold Pty Ltd"
     },
     {
       "name": "profile_evidence_links_reachable",
       "ok": false,
       "severity": "warning",
-      "detail": "40 evidence links need replacement or manual review"
+      "detail": "24 evidence links need replacement or manual review"
     },
     {
       "name": "research_status_totals_match",
       "ok": true,
       "severity": "error",
-      "detail": "Status totals 12,360; research rows 12,360"
+      "detail": "Status totals 12,363; research rows 12,363"
     }
   ]
 }
