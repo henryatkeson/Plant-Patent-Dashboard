@@ -1,13 +1,13 @@
 {
   "metadata": {
     "title": "Dashboard Refresh Health",
-    "checkedAt": "2026-12-16T06:18:42.689908+00:00",
+    "checkedAt": "2026-12-22T19:48:19.898013+00:00",
     "status": "warning",
     "errorCount": 0,
     "warningCount": 2
   },
   "counts": {
-    "plantPatents": 4843,
+    "plantPatents": 4851,
     "cpvoRecords": 115141,
     "ownerProfiles": 12363,
     "breederAffiliations": 9213,
@@ -22,7 +22,7 @@
       "name": "patent_dataset_present",
       "ok": true,
       "severity": "error",
-      "detail": "4,843 plant-patent rows"
+      "detail": "4,851 plant-patent rows"
     },
     {
       "name": "cpvo_dataset_present",
@@ -148,13 +148,13 @@
       "name": "configured_sites_reachable",
       "ok": false,
       "severity": "warning",
-      "detail": "Unreachable: Frutaria Innovation, Van Well Nursery, Sweet Darling Sales, Inc., SERIDA, Cornell University, Queensland DPI Fruit Breeding, Chinese Academy of Sciences Kiwifruit Programs, Sichuan Provincial Academy / Mingzhang Kiwifruit, Citrogold Pty Ltd"
+      "detail": "Unreachable: Frutaria Innovation, Van Well Nursery, Sweet Darling Sales, Inc., SERIDA, Cornell University, Queensland DPI Fruit Breeding, Chinese Academy of Sciences Kiwifruit Programs, Sichuan Provincial Academy / Mingzhang Kiwifruit, Citrogold Pty Ltd, Embrapa Grape and Wine"
     },
     {
       "name": "profile_evidence_links_reachable",
       "ok": false,
       "severity": "warning",
-      "detail": "24 evidence links need replacement or manual review"
+      "detail": "25 evidence links need replacement or manual review"
     },
     {
       "name": "research_status_totals_match",

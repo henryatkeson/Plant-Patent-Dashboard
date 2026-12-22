@@ -1,26 +1,26 @@
 {
   "summary": {
     "profileCount": 179,
-    "websiteVerifiedCount": 133,
+    "websiteVerifiedCount": 132,
     "websiteMissingCount": 37,
-    "websiteFailedCount": 9,
+    "websiteFailedCount": 10,
     "contactUrlCount": 137,
-    "contactVerifiedCount": 127,
+    "contactVerifiedCount": 125,
     "linkedinUrlCount": 56,
     "newsLinkCount": 52,
     "newsLinkVerifiedCount": 52,
     "wrongSiteSuspectedCount": 0,
-    "weakRelevanceCount": 24,
+    "weakRelevanceCount": 26,
     "qaStatusCounts": {
-      "needs_fix": 2,
-      "unresolved": 46,
+      "needs_fix": 4,
+      "unresolved": 47,
       "verified": 6,
-      "verified_with_gaps": 125
+      "verified_with_gaps": 122
     }
   },
   "metadata": {
     "title": "Company Website Probe",
-    "generatedAt": "2026-12-16T06:16:12.180301+00:00",
+    "generatedAt": "2026-12-22T19:45:50.633440+00:00",
     "profileCount": 179,
     "methodNotes": [
       "This validates public website, contact, source, and news-link availability and finds likely cultivar/variety evidence links.",
@@ -155,7 +155,7 @@
       "auditFlags": [
         "linkedin_manual_check_required"
       ],
-      "probedAt": "2026-12-16T06:05:35.627907+00:00"
+      "probedAt": "2026-12-22T19:34:43.680149+00:00"
     },
     {
       "canonicalName": "Sun World International",
@@ -166,28 +166,27 @@
       "error": "",
       "title": "Sun World - Global Fruit Variety Development &amp; Licensing",
       "keywordCounts": {
-        "variety": 17,
+        "variety": 16,
         "varieties": 4,
-        "genetic": 5,
-        "genetics": 5,
-        "brand": 36,
-        "grape": 46,
-        "cherry": 1
+        "genetic": 4,
+        "genetics": 4,
+        "patent": 1,
+        "brand": 79,
+        "grape": 83
       },
       "relevanceStatus": "strong",
       "relevanceScore": 100,
       "positiveSignals": {
         "brand": 6,
-        "breeding": 3,
-        "cherry": 1,
-        "genetic": 2,
-        "genetics": 2,
-        "grape": 39,
-        "license": 1,
-        "licensing": 8,
-        "seed": 1,
+        "breeding": 5,
+        "genetic": 1,
+        "genetics": 1,
+        "grape": 73,
+        "license": 2,
+        "licensing": 7,
+        "patent": 1,
         "varieties": 1,
-        "variety": 7
+        "variety": 6
       },
       "badSignals": {},
       "aliasHits": [
@@ -256,7 +255,7 @@
       "auditFlags": [
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:05:37.095586+00:00"
+      "probedAt": "2026-12-22T19:34:44.442411+00:00"
     },
     {
       "canonicalName": "International Fruit Genetics",
@@ -369,7 +368,7 @@
       "auditFlags": [
         "linkedin_manual_check_required"
       ],
-      "probedAt": "2026-12-16T06:05:37.928454+00:00"
+      "probedAt": "2026-12-22T19:34:46.016064+00:00"
     },
     {
       "canonicalName": "SNFL Group",
@@ -466,7 +465,7 @@
       "auditFlags": [
         "linkedin_manual_check_required"
       ],
-      "probedAt": "2026-12-16T06:05:39.172522+00:00"
+      "probedAt": "2026-12-22T19:34:47.529596+00:00"
     },
     {
       "canonicalName": "Driscoll's",
@@ -529,23 +528,23 @@
       "auditFlags": [
         "linkedin_manual_check_required"
       ],
-      "probedAt": "2026-12-16T06:05:39.665875+00:00"
+      "probedAt": "2026-12-22T19:34:48.091100+00:00"
     },
     {
       "canonicalName": "BerryWorld Plus",
       "website": "https://www.berryworld.com/",
       "ok": true,
       "status": 200,
-      "finalUrl": "https://www.berryworld.com/en-gb",
+      "finalUrl": "https://www.berryworld.com/",
       "error": "",
-      "title": "Award-winning fresh berries",
+      "title": "Award-winning fresh berries | BerryWorld",
       "keywordCounts": {
         "varieties": 2,
-        "brand": 193,
+        "brand": 145,
         "blueberry": 5,
         "strawberry": 5,
         "raspberry": 5,
-        "blackberry": 4,
+        "blackberry": 5,
         "apple": 2
       },
       "relevanceStatus": "strong",
@@ -564,14 +563,14 @@
       "evidenceLinks": [
         {
           "label": "Varieties",
-          "url": "https://www.berryworld.com/en-gb/berries/varieties"
+          "url": "https://www.berryworld.com/berries/varieties"
         }
       ],
       "contact": {
         "url": "https://www.berryworld.com/contact",
         "ok": true,
         "status": 200,
-        "finalUrl": "https://www.berryworld.com/en-gb/contact",
+        "finalUrl": "https://www.berryworld.com/contact",
         "error": "",
         "title": "Let&#039;s talk berries | BerryWorld",
         "checkType": "http"
@@ -580,9 +579,9 @@
         "url": "https://www.berryworld.com/",
         "ok": true,
         "status": 200,
-        "finalUrl": "https://www.berryworld.com/en-gb",
+        "finalUrl": "https://www.berryworld.com/",
         "error": "",
-        "title": "Award-winning fresh berries",
+        "title": "Award-winning fresh berries | BerryWorld",
         "checkType": "same_as_website"
       },
       "linkedin": {
@@ -599,7 +598,7 @@
       "auditFlags": [
         "linkedin_manual_check_required"
       ],
-      "probedAt": "2026-12-16T06:05:42.508562+00:00"
+      "probedAt": "2026-12-22T19:34:50.012914+00:00"
     },
     {
       "canonicalName": "Fall Creek Farm & Nursery",
@@ -716,7 +715,7 @@
       "auditFlags": [
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:05:46.631076+00:00"
+      "probedAt": "2026-12-22T19:34:53.997714+00:00"
     },
     {
       "canonicalName": "Zaiger's Genetics",
@@ -784,7 +783,7 @@
       "auditFlags": [
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:05:47.097068+00:00"
+      "probedAt": "2026-12-22T19:34:54.484720+00:00"
     },
     {
       "canonicalName": "Frutaria Innovation",
@@ -848,34 +847,29 @@
         "linkedin_manual_check_required",
         "source_failed"
       ],
-      "probedAt": "2026-12-16T06:05:50.485901+00:00"
+      "probedAt": "2026-12-22T19:34:58.119680+00:00"
     },
     {
       "canonicalName": "AC Fruit",
       "website": "https://ac-fruit.com/en/",
       "ok": true,
       "status": 200,
-      "finalUrl": "https://ac-fruit.com/en/home/",
+      "finalUrl": "https://ac-fruit.com/en/",
       "error": "",
-      "title": "Home - AC Fruit",
+      "title": "Actualités &amp; recrutements - AC Fruit",
       "keywordCounts": {
-        "varieties": 6,
-        "peach": 2,
-        "nectarine": 2
+        "varieties": 2
       },
-      "relevanceStatus": "strong",
-      "relevanceScore": 28,
+      "relevanceStatus": "weak",
+      "relevanceScore": 14,
       "positiveSignals": {
-        "breeding": 1,
-        "nectarine": 2,
-        "peach": 2,
-        "varieties": 3
+        "varieties": 1
       },
       "badSignals": {},
       "aliasHits": [
         "ac fruit"
       ],
-      "relevanceNotes": "Website has strong public breeding, variety, crop, or licensing relevance.",
+      "relevanceNotes": "Website opens, but public page has limited breeding/variety relevance signals.",
       "evidenceLinks": [
         {
           "label": "Our varieties",
@@ -923,9 +917,10 @@
       ],
       "qaStatus": "verified_with_gaps",
       "auditFlags": [
+        "weak_website_relevance",
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:05:54.088665+00:00"
+      "probedAt": "2026-12-22T19:35:00.736545+00:00"
     },
     {
       "canonicalName": "Cerasina GmbH",
@@ -984,7 +979,7 @@
         "weak_website_relevance",
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:05:56.895806+00:00"
+      "probedAt": "2026-12-22T19:35:04.767399+00:00"
     },
     {
       "canonicalName": "B Q Genetics",
@@ -1071,7 +1066,7 @@
       "auditFlags": [
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:05:58.414348+00:00"
+      "probedAt": "2026-12-22T19:35:06.327559+00:00"
     },
     {
       "canonicalName": "MBG Marketing",
@@ -1201,7 +1196,7 @@
       "auditFlags": [
         "linkedin_manual_check_required"
       ],
-      "probedAt": "2026-12-16T06:06:00.648251+00:00"
+      "probedAt": "2026-12-22T19:35:06.594350+00:00"
     },
     {
       "canonicalName": "Advanced Berry Breeding",
@@ -1330,7 +1325,7 @@
       "auditFlags": [
         "linkedin_manual_check_required"
       ],
-      "probedAt": "2026-12-16T06:06:02.826938+00:00"
+      "probedAt": "2026-12-22T19:35:09.116545+00:00"
     },
     {
       "canonicalName": "Fruit Vision",
@@ -1451,7 +1446,7 @@
       "auditFlags": [
         "linkedin_manual_check_required"
       ],
-      "probedAt": "2026-12-16T06:06:08.027804+00:00"
+      "probedAt": "2026-12-22T19:35:14.458279+00:00"
     },
     {
       "canonicalName": "Threefold Holdings Group",
@@ -1514,7 +1509,7 @@
         "missing_contact_url",
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:06:08.418739+00:00"
+      "probedAt": "2026-12-22T19:35:14.753754+00:00"
     },
     {
       "canonicalName": "PSB Producción Vegetal S.L.",
@@ -1529,10 +1524,10 @@
         "apple": 3
       },
       "relevanceStatus": "strong",
-      "relevanceScore": 48,
+      "relevanceScore": 50,
       "positiveSignals": {
         "patent": 4,
-        "varietal": 8
+        "varietal": 9
       },
       "badSignals": {},
       "aliasHits": [
@@ -1584,7 +1579,7 @@
       "auditFlags": [
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:06:12.918139+00:00"
+      "probedAt": "2026-12-22T19:35:18.114777+00:00"
     },
     {
       "canonicalName": "S.A. Viveros Provedo",
@@ -1652,7 +1647,7 @@
       "auditFlags": [
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:06:15.580682+00:00"
+      "probedAt": "2026-12-22T19:35:23.168654+00:00"
     },
     {
       "canonicalName": "Flevo Berry Holding B.V.",
@@ -1737,7 +1732,7 @@
       "auditFlags": [
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:06:17.100491+00:00"
+      "probedAt": "2026-12-22T19:35:24.738146+00:00"
     },
     {
       "canonicalName": "The Burchell Nursery",
@@ -1836,7 +1831,7 @@
       "auditFlags": [
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:06:17.642465+00:00"
+      "probedAt": "2026-12-22T19:35:25.708751+00:00"
     },
     {
       "canonicalName": "Sunview Vineyards of California",
@@ -1911,7 +1906,7 @@
       "auditFlags": [
         "linkedin_manual_check_required"
       ],
-      "probedAt": "2026-12-16T06:06:19.264338+00:00"
+      "probedAt": "2026-12-22T19:35:27.221314+00:00"
     },
     {
       "canonicalName": "VIF International",
@@ -1992,7 +1987,7 @@
       "auditFlags": [
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:06:22.287993+00:00"
+      "probedAt": "2026-12-22T19:35:31.361571+00:00"
     },
     {
       "canonicalName": "Berries Del Oeste S.L.",
@@ -2115,7 +2110,7 @@
       "auditFlags": [
         "linkedin_manual_check_required"
       ],
-      "probedAt": "2026-12-16T06:06:29.843584+00:00"
+      "probedAt": "2026-12-22T19:35:40.993545+00:00"
     },
     {
       "canonicalName": "COT International S.A.R.L.",
@@ -2207,7 +2202,7 @@
       "auditFlags": [
         "linkedin_manual_check_required"
       ],
-      "probedAt": "2026-12-16T06:06:30.937714+00:00"
+      "probedAt": "2026-12-22T19:35:42.366985+00:00"
     },
     {
       "canonicalName": "Vivai Cooperativi di Rauscedo",
@@ -2311,7 +2306,7 @@
       "auditFlags": [
         "linkedin_manual_check_required"
       ],
-      "probedAt": "2026-12-16T06:06:38.638865+00:00"
+      "probedAt": "2026-12-22T19:35:47.124655+00:00"
     },
     {
       "canonicalName": "ARC Infruitec-Nietvoorbij",
@@ -2393,7 +2388,7 @@
       "auditFlags": [
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:06:44.699515+00:00"
+      "probedAt": "2026-12-22T19:35:52.250979+00:00"
     },
     {
       "canonicalName": "Plant Sciences Genetics",
@@ -2474,7 +2469,7 @@
       "auditFlags": [
         "linkedin_manual_check_required"
       ],
-      "probedAt": "2026-12-16T06:06:46.299445+00:00"
+      "probedAt": "2026-12-22T19:35:53.563573+00:00"
     },
     {
       "canonicalName": "Florida Foundation Seed Producers",
@@ -2594,7 +2589,7 @@
       "auditFlags": [
         "linkedin_manual_check_required"
       ],
-      "probedAt": "2026-12-16T06:06:46.632152+00:00"
+      "probedAt": "2026-12-22T19:35:53.919362+00:00"
     },
     {
       "canonicalName": "Fresh Forward",
@@ -2664,7 +2659,7 @@
       "auditFlags": [
         "linkedin_manual_check_required"
       ],
-      "probedAt": "2026-12-16T06:06:49.759500+00:00"
+      "probedAt": "2026-12-22T19:35:57.168763+00:00"
     },
     {
       "canonicalName": "Prevar",
@@ -2778,7 +2773,7 @@
       "auditFlags": [
         "linkedin_manual_check_required"
       ],
-      "probedAt": "2026-12-16T06:06:53.455123+00:00"
+      "probedAt": "2026-12-22T19:35:58.503555+00:00"
     },
     {
       "canonicalName": "Planasa",
@@ -2912,7 +2907,7 @@
       "auditFlags": [
         "linkedin_manual_check_required"
       ],
-      "probedAt": "2026-12-16T06:06:58.875652+00:00"
+      "probedAt": "2026-12-22T19:36:04.492730+00:00"
     },
     {
       "canonicalName": "Costa Berry International",
@@ -2990,7 +2985,7 @@
       "auditFlags": [
         "linkedin_manual_check_required"
       ],
-      "probedAt": "2026-12-16T06:07:01.829461+00:00"
+      "probedAt": "2026-12-22T19:36:07.949181+00:00"
     },
     {
       "canonicalName": "Mountain Blue Orchards Pty Ltd",
@@ -3064,7 +3059,7 @@
       "auditFlags": [
         "linkedin_manual_check_required"
       ],
-      "probedAt": "2026-12-16T06:07:02.754516+00:00"
+      "probedAt": "2026-12-22T19:36:09.237199+00:00"
     },
     {
       "canonicalName": "CIV - Consorzio Italiano Vivaisti",
@@ -3133,7 +3128,7 @@
       "auditFlags": [
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:07:04.247351+00:00"
+      "probedAt": "2026-12-22T19:36:11.213384+00:00"
     },
     {
       "canonicalName": "Edward Vinson Limited",
@@ -3198,7 +3193,7 @@
         "missing_contact_url",
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:07:05.184780+00:00"
+      "probedAt": "2026-12-22T19:36:12.228217+00:00"
     },
     {
       "canonicalName": "Angus Soft Fruits",
@@ -3276,7 +3271,7 @@
       "auditFlags": [
         "linkedin_manual_check_required"
       ],
-      "probedAt": "2026-12-16T06:07:10.030943+00:00"
+      "probedAt": "2026-12-22T19:36:17.962433+00:00"
     },
     {
       "canonicalName": "Stargrow Cultivar Development",
@@ -3361,7 +3356,7 @@
       "auditFlags": [
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:07:17.937449+00:00"
+      "probedAt": "2026-12-22T19:36:26.961260+00:00"
     },
     {
       "canonicalName": "ABZ Seeds",
@@ -3463,7 +3458,7 @@
       "auditFlags": [
         "linkedin_manual_check_required"
       ],
-      "probedAt": "2026-12-16T06:07:19.805798+00:00"
+      "probedAt": "2026-12-22T19:36:29.126060+00:00"
     },
     {
       "canonicalName": "USDA Agricultural Research Service",
@@ -3521,7 +3516,7 @@
       "auditFlags": [
         "linkedin_manual_check_required"
       ],
-      "probedAt": "2026-12-16T06:07:19.962921+00:00"
+      "probedAt": "2026-12-22T19:36:33.675624+00:00"
     },
     {
       "canonicalName": "Agriculture and Agri-Food Canada",
@@ -3576,7 +3571,7 @@
         "weak_website_relevance",
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:07:20.449681+00:00"
+      "probedAt": "2026-12-22T19:36:34.098156+00:00"
     },
     {
       "canonicalName": "University of Florida",
@@ -3592,8 +3587,7 @@
       "relevanceStatus": "strong",
       "relevanceScore": 100,
       "positiveSignals": {
-        "brand": 74,
-        "seed": 1
+        "brand": 74
       },
       "badSignals": {},
       "aliasHits": [
@@ -3646,7 +3640,7 @@
         "missing_contact_url",
         "linkedin_manual_check_required"
       ],
-      "probedAt": "2026-12-16T06:07:21.258533+00:00"
+      "probedAt": "2026-12-22T19:36:35.236453+00:00"
     },
     {
       "canonicalName": "The James Hutton Institute Scientific Services",
@@ -3724,7 +3718,7 @@
       "auditFlags": [
         "linkedin_manual_check_required"
       ],
-      "probedAt": "2026-12-16T06:07:25.204236+00:00"
+      "probedAt": "2026-12-22T19:36:39.804655+00:00"
     },
     {
       "canonicalName": "NIAB East Malling",
@@ -3854,7 +3848,7 @@
       "auditFlags": [
         "linkedin_manual_check_required"
       ],
-      "probedAt": "2026-12-16T06:07:28.123987+00:00"
+      "probedAt": "2026-12-22T19:36:42.010835+00:00"
     },
     {
       "canonicalName": "IQ Berries",
@@ -3957,7 +3951,7 @@
       "auditFlags": [
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:07:30.844594+00:00"
+      "probedAt": "2026-12-22T19:36:44.329597+00:00"
     },
     {
       "canonicalName": "S.A.T. Sintesis",
@@ -4008,7 +4002,7 @@
         "weak_website_relevance",
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:07:33.968843+00:00"
+      "probedAt": "2026-12-22T19:36:48.010274+00:00"
     },
     {
       "canonicalName": "OZblu / United Exports",
@@ -4094,7 +4088,7 @@
       "auditFlags": [
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:07:34.997413+00:00"
+      "probedAt": "2026-12-22T19:36:50.970454+00:00"
     },
     {
       "canonicalName": "Lassen Canyon Nursery",
@@ -4133,9 +4127,9 @@
         "url": "https://lassencanyonnursery.com/contact-us/",
         "ok": true,
         "status": 200,
-        "finalUrl": "https://recaptcha.cloud/?template=cpg&server=10.100.136.25&ip=9.234.222.72&http=&host=lassencanyonnursery.com&real_ip=&proto=&url=/contact-us/",
+        "finalUrl": "https://lassencanyonnursery.com/contact-us/",
         "error": "",
-        "title": "Human verification",
+        "title": "Contact Us - Order Strawberry Plants - Lassen Canyon Nursery",
         "checkType": "http"
       },
       "source": {
@@ -4172,7 +4166,7 @@
       "auditFlags": [
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:07:38.997790+00:00"
+      "probedAt": "2026-12-22T19:36:53.072808+00:00"
     },
     {
       "canonicalName": "Van Well Nursery",
@@ -4225,7 +4219,7 @@
         "missing_linkedin_url",
         "source_failed"
       ],
-      "probedAt": "2026-12-16T06:07:39.362126+00:00"
+      "probedAt": "2026-12-22T19:36:53.806352+00:00"
     },
     {
       "canonicalName": "Midwest Apple Improvement Association",
@@ -4334,7 +4328,7 @@
       "auditFlags": [
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:07:40.258095+00:00"
+      "probedAt": "2026-12-22T19:36:54.845701+00:00"
     },
     {
       "canonicalName": "Grapeco Limited",
@@ -4387,7 +4381,7 @@
         "missing_linkedin_url",
         "source_failed"
       ],
-      "probedAt": "2026-12-16T06:07:40.344842+00:00"
+      "probedAt": "2026-12-22T19:36:54.955803+00:00"
     },
     {
       "canonicalName": "SMS Unlimited LLC",
@@ -4440,7 +4434,7 @@
         "missing_linkedin_url",
         "source_failed"
       ],
-      "probedAt": "2026-12-16T06:07:40.376470+00:00"
+      "probedAt": "2026-12-22T19:36:55.061315+00:00"
     },
     {
       "canonicalName": "Newcot S.A.S.",
@@ -4492,7 +4486,7 @@
         "missing_contact_url",
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:07:40.625454+00:00"
+      "probedAt": "2026-12-22T19:36:55.357281+00:00"
     },
     {
       "canonicalName": "Matthews Nurseries Ltd",
@@ -4545,7 +4539,7 @@
         "missing_linkedin_url",
         "missing_source_url"
       ],
-      "probedAt": "2026-12-16T06:07:40.625503+00:00"
+      "probedAt": "2026-12-22T19:36:55.357318+00:00"
     },
     {
       "canonicalName": "SDR Fruit LLC",
@@ -4598,7 +4592,7 @@
         "missing_linkedin_url",
         "missing_source_url"
       ],
-      "probedAt": "2026-12-16T06:07:40.625530+00:00"
+      "probedAt": "2026-12-22T19:36:55.357335+00:00"
     },
     {
       "canonicalName": "Grapa Global",
@@ -4712,7 +4706,7 @@
       "auditFlags": [
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:07:42.403493+00:00"
+      "probedAt": "2026-12-22T19:36:56.765436+00:00"
     },
     {
       "canonicalName": "INRAE",
@@ -4728,13 +4722,12 @@
         "apple": 3
       },
       "relevanceStatus": "strong",
-      "relevanceScore": 22,
+      "relevanceScore": 20,
       "positiveSignals": {
         "genetic": 1,
         "genetics": 1,
         "plants": 1,
-        "seed": 1,
-        "varietal": 1
+        "seed": 1
       },
       "badSignals": {},
       "aliasHits": [
@@ -4800,7 +4793,7 @@
       "auditFlags": [
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:07:43.825394+00:00"
+      "probedAt": "2026-12-22T19:36:58.487147+00:00"
     },
     {
       "canonicalName": "Plant & Food Research",
@@ -4914,7 +4907,7 @@
       "auditFlags": [
         "linkedin_manual_check_required"
       ],
-      "probedAt": "2026-12-16T06:07:44.479083+00:00"
+      "probedAt": "2026-12-22T19:36:59.583789+00:00"
     },
     {
       "canonicalName": "University of California",
@@ -5003,7 +4996,7 @@
       "auditFlags": [
         "linkedin_manual_check_required"
       ],
-      "probedAt": "2026-12-16T06:07:47.468951+00:00"
+      "probedAt": "2026-12-22T19:37:02.831065+00:00"
     },
     {
       "canonicalName": "University of Arkansas System Division of Agriculture",
@@ -5118,7 +5111,7 @@
         "missing_contact_url",
         "linkedin_manual_check_required"
       ],
-      "probedAt": "2026-12-16T06:07:49.588506+00:00"
+      "probedAt": "2026-12-22T19:37:05.325739+00:00"
     },
     {
       "canonicalName": "Fresas Nuevos Materiales",
@@ -5190,7 +5183,7 @@
       "auditFlags": [
         "linkedin_manual_check_required"
       ],
-      "probedAt": "2026-12-16T06:07:55.443818+00:00"
+      "probedAt": "2026-12-22T19:37:11.395882+00:00"
     },
     {
       "canonicalName": "Georges Delbard",
@@ -5250,7 +5243,7 @@
       "auditFlags": [
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:07:58.054912+00:00"
+      "probedAt": "2026-12-22T19:37:14.040965+00:00"
     },
     {
       "canonicalName": "Brookfield New Zealand Limited",
@@ -5320,7 +5313,7 @@
         "missing_contact_url",
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:08:05.099279+00:00"
+      "probedAt": "2026-12-22T19:37:22.088462+00:00"
     },
     {
       "canonicalName": "Sweet Darling Sales, Inc.",
@@ -5373,7 +5366,7 @@
         "missing_linkedin_url",
         "source_failed"
       ],
-      "probedAt": "2026-12-16T06:08:44.385056+00:00"
+      "probedAt": "2026-12-22T19:38:01.173683+00:00"
     },
     {
       "canonicalName": "Domaine de Castang",
@@ -5424,7 +5417,7 @@
         "weak_website_relevance",
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:08:47.042639+00:00"
+      "probedAt": "2026-12-22T19:38:04.060387+00:00"
     },
     {
       "canonicalName": "IVIA",
@@ -5476,7 +5469,7 @@
         "missing_contact_url",
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:08:48.369120+00:00"
+      "probedAt": "2026-12-22T19:38:05.514050+00:00"
     },
     {
       "canonicalName": "SERIDA",
@@ -5529,7 +5522,7 @@
         "missing_linkedin_url",
         "source_failed"
       ],
-      "probedAt": "2026-12-16T06:09:48.767573+00:00"
+      "probedAt": "2026-12-22T19:39:05.920690+00:00"
     },
     {
       "canonicalName": "Hazera",
@@ -5548,8 +5541,8 @@
       "relevanceStatus": "strong",
       "relevanceScore": 100,
       "positiveSignals": {
-        "seed": 33,
-        "seeds": 27,
+        "seed": 45,
+        "seeds": 39,
         "varieties": 1,
         "variety": 1
       },
@@ -5598,7 +5591,7 @@
       "auditFlags": [
         "linkedin_manual_check_required"
       ],
-      "probedAt": "2026-12-16T06:09:53.662724+00:00"
+      "probedAt": "2026-12-22T19:39:11.371534+00:00"
     },
     {
       "canonicalName": "Armstrong Nurseries",
@@ -5670,7 +5663,7 @@
         "missing_contact_url",
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:09:53.771117+00:00"
+      "probedAt": "2026-12-22T19:39:11.544087+00:00"
     },
     {
       "canonicalName": "VNIISPK",
@@ -5782,7 +5775,7 @@
         "weak_website_relevance",
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:09:56.142305+00:00"
+      "probedAt": "2026-12-22T19:39:14.493041+00:00"
     },
     {
       "canonicalName": "University of Udine / IGA",
@@ -5850,7 +5843,7 @@
         "missing_contact_url",
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:09:58.563067+00:00"
+      "probedAt": "2026-12-22T19:39:17.393645+00:00"
     },
     {
       "canonicalName": "Cornell University",
@@ -5903,7 +5896,7 @@
         "linkedin_manual_check_required",
         "source_failed"
       ],
-      "probedAt": "2026-12-16T06:09:58.683789+00:00"
+      "probedAt": "2026-12-22T19:39:17.523093+00:00"
     },
     {
       "canonicalName": "Columbia Basin Nursery LLC",
@@ -5955,7 +5948,7 @@
         "missing_contact_url",
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:10:00.731450+00:00"
+      "probedAt": "2026-12-22T19:39:18.184803+00:00"
     },
     {
       "canonicalName": "C&O Nursery",
@@ -6008,7 +6001,7 @@
         "missing_linkedin_url",
         "source_failed"
       ],
-      "probedAt": "2026-12-16T06:10:00.789679+00:00"
+      "probedAt": "2026-12-22T19:39:18.207454+00:00"
     },
     {
       "canonicalName": "Masia Ciscar",
@@ -6024,15 +6017,16 @@
         "apple": 6
       },
       "relevanceStatus": "strong",
-      "relevanceScore": 80,
+      "relevanceScore": 96,
       "positiveSignals": {
         "apple": 3,
         "brand": 17,
         "grape": 1,
-        "varietal": 7
+        "varietal": 9
       },
       "badSignals": {},
       "aliasHits": [
+        "masia ciscar",
         "masiá ciscar",
         "masiá ciscar s.l."
       ],
@@ -6081,7 +6075,7 @@
       "auditFlags": [
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:10:03.139329+00:00"
+      "probedAt": "2026-12-22T19:39:20.419521+00:00"
     },
     {
       "canonicalName": "Marionnet Label",
@@ -6161,7 +6155,7 @@
       "auditFlags": [
         "linkedin_manual_check_required"
       ],
-      "probedAt": "2026-12-16T06:10:05.848342+00:00"
+      "probedAt": "2026-12-22T19:39:23.733285+00:00"
     },
     {
       "canonicalName": "S&A Group",
@@ -6232,7 +6226,7 @@
         "weak_website_relevance",
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:10:08.195179+00:00"
+      "probedAt": "2026-12-22T19:39:26.820747+00:00"
     },
     {
       "canonicalName": "Lubera AG",
@@ -6315,7 +6309,7 @@
       "auditFlags": [
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:10:11.579584+00:00"
+      "probedAt": "2026-12-22T19:39:30.677616+00:00"
     },
     {
       "canonicalName": "Schniga GmbH",
@@ -6380,7 +6374,7 @@
         "weak_website_relevance",
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:10:13.339466+00:00"
+      "probedAt": "2026-12-22T19:39:32.775165+00:00"
     },
     {
       "canonicalName": "Fashion Foods Ltd.",
@@ -6441,7 +6435,7 @@
       "auditFlags": [
         "linkedin_manual_check_required"
       ],
-      "probedAt": "2026-12-16T06:10:15.708332+00:00"
+      "probedAt": "2026-12-22T19:39:34.772348+00:00"
     },
     {
       "canonicalName": "Agromolinillo",
@@ -6495,7 +6489,7 @@
         "missing_contact_url",
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:10:16.323538+00:00"
+      "probedAt": "2026-12-22T19:39:35.467505+00:00"
     },
     {
       "canonicalName": "Citrigene Pty Ltd.",
@@ -6548,7 +6542,7 @@
         "missing_linkedin_url",
         "source_failed"
       ],
-      "probedAt": "2026-12-16T06:10:16.410349+00:00"
+      "probedAt": "2026-12-22T19:39:35.546765+00:00"
     },
     {
       "canonicalName": "Fruit Varieties International Pty Ltd.",
@@ -6601,7 +6595,7 @@
         "missing_linkedin_url",
         "source_failed"
       ],
-      "probedAt": "2026-12-16T06:10:16.463982+00:00"
+      "probedAt": "2026-12-22T19:39:35.651011+00:00"
     },
     {
       "canonicalName": "Regal Fruit International LLC",
@@ -6654,7 +6648,7 @@
         "missing_linkedin_url",
         "source_failed"
       ],
-      "probedAt": "2026-12-16T06:10:16.514038+00:00"
+      "probedAt": "2026-12-22T19:39:35.742435+00:00"
     },
     {
       "canonicalName": "Proplant AG",
@@ -6707,7 +6701,7 @@
         "missing_linkedin_url",
         "missing_source_url"
       ],
-      "probedAt": "2026-12-16T06:10:16.514083+00:00"
+      "probedAt": "2026-12-22T19:39:35.742457+00:00"
     },
     {
       "canonicalName": "Crocodile Valley Citrus Company",
@@ -6760,7 +6754,7 @@
         "missing_linkedin_url",
         "missing_source_url"
       ],
-      "probedAt": "2026-12-16T06:10:16.514109+00:00"
+      "probedAt": "2026-12-22T19:39:35.742472+00:00"
     },
     {
       "canonicalName": "Plant Breeding International Cambridge",
@@ -6812,7 +6806,7 @@
         "missing_contact_url",
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:10:18.339599+00:00"
+      "probedAt": "2026-12-22T19:39:37.540836+00:00"
     },
     {
       "canonicalName": "Meiosis Ltd.",
@@ -6907,7 +6901,7 @@
       "auditFlags": [
         "linkedin_manual_check_required"
       ],
-      "probedAt": "2026-12-16T06:10:22.779259+00:00"
+      "probedAt": "2026-12-22T19:39:41.919133+00:00"
     },
     {
       "canonicalName": "Dalival / IFO",
@@ -6979,7 +6973,7 @@
       "auditFlags": [
         "linkedin_manual_check_required"
       ],
-      "probedAt": "2026-12-16T06:10:25.722022+00:00"
+      "probedAt": "2026-12-22T19:39:44.466823+00:00"
     },
     {
       "canonicalName": "Chislett Investments Pty Ltd",
@@ -7031,7 +7025,7 @@
         "missing_contact_url",
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:10:26.512282+00:00"
+      "probedAt": "2026-12-22T19:39:45.173598+00:00"
     },
     {
       "canonicalName": "Jeffries Nurseries Ltd.",
@@ -7095,7 +7089,7 @@
       "auditFlags": [
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:10:27.201787+00:00"
+      "probedAt": "2026-12-22T19:39:45.719478+00:00"
     },
     {
       "canonicalName": "Plants for Europe Ltd.",
@@ -7164,7 +7158,7 @@
       "news": [],
       "qaStatus": "verified",
       "auditFlags": [],
-      "probedAt": "2026-12-16T06:10:31.658712+00:00"
+      "probedAt": "2026-12-22T19:39:50.052120+00:00"
     },
     {
       "canonicalName": "Teak Enterprises Pty Limited",
@@ -7216,7 +7210,7 @@
         "missing_contact_url",
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:10:31.918827+00:00"
+      "probedAt": "2026-12-22T19:39:50.214489+00:00"
     },
     {
       "canonicalName": "CEP Innovation / Novadi",
@@ -7225,20 +7219,16 @@
       "status": 200,
       "finalUrl": "https://cepinnovation-novadi.com/",
       "error": "",
-      "title": "CEP INNOVATION | NOVADI - Créateur de variétés fruitières",
+      "title": "CEP Innovation | Novadi – Créateur de variétés fruitières",
       "keywordCounts": {
-        "blackberry": 1,
-        "apple": 7,
-        "peach": 4,
-        "plum": 2
+        "brand": 13
       },
       "relevanceStatus": "strong",
-      "relevanceScore": 52,
+      "relevanceScore": 54,
       "positiveSignals": {
-        "apple": 6,
-        "peach": 4,
-        "plum": 2,
-        "rootstock": 2
+        "brand": 13,
+        "breeding": 1,
+        "plants": 1
       },
       "badSignals": {},
       "aliasHits": [
@@ -7249,11 +7239,11 @@
       "evidenceLinks": [],
       "contact": {
         "url": "https://cepinnovation-novadi.com/contact/?lang=en",
-        "ok": true,
-        "status": 200,
-        "finalUrl": "https://cepinnovation-novadi.com/contact-us/?lang=en",
-        "error": "",
-        "title": "Prenons contact - CEP INNOVATION | NOVADI",
+        "ok": false,
+        "status": 404,
+        "finalUrl": "https://cepinnovation-novadi.com/contact/?lang=en",
+        "error": "HTTP 404",
+        "title": "",
         "checkType": "http"
       },
       "source": {
@@ -7262,7 +7252,7 @@
         "status": 200,
         "finalUrl": "https://cepinnovation-novadi.com/",
         "error": "",
-        "title": "CEP INNOVATION | NOVADI - Créateur de variétés fruitières",
+        "title": "CEP Innovation | Novadi – Créateur de variétés fruitières",
         "checkType": "same_as_website"
       },
       "linkedin": {
@@ -7275,11 +7265,12 @@
         "checkType": "linkedin_url_format"
       },
       "news": [],
-      "qaStatus": "verified_with_gaps",
+      "qaStatus": "needs_fix",
       "auditFlags": [
+        "contact_failed",
         "linkedin_manual_check_required"
       ],
-      "probedAt": "2026-12-16T06:10:37.763932+00:00"
+      "probedAt": "2026-12-22T19:39:52.915991+00:00"
     },
     {
       "canonicalName": "Vailima Orchard Ltd.",
@@ -7340,7 +7331,7 @@
         "missing_linkedin_url",
         "source_failed"
       ],
-      "probedAt": "2026-12-16T06:10:38.875248+00:00"
+      "probedAt": "2026-12-22T19:39:54.133249+00:00"
     },
     {
       "canonicalName": "Early Blue Pty Ltd.",
@@ -7392,7 +7383,7 @@
         "missing_contact_url",
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:10:39.180428+00:00"
+      "probedAt": "2026-12-22T19:39:54.362680+00:00"
     },
     {
       "canonicalName": "Bio Tree Ltd.",
@@ -7505,7 +7496,7 @@
       "auditFlags": [
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:10:44.176083+00:00"
+      "probedAt": "2026-12-22T19:39:59.900164+00:00"
     },
     {
       "canonicalName": "Tip Top Orchards LLC",
@@ -7569,7 +7560,7 @@
       "auditFlags": [
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:10:44.777933+00:00"
+      "probedAt": "2026-12-22T19:40:00.812762+00:00"
     },
     {
       "canonicalName": "Southern Trees Limited",
@@ -7621,7 +7612,7 @@
         "missing_contact_url",
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:10:44.959512+00:00"
+      "probedAt": "2026-12-22T19:40:00.981071+00:00"
     },
     {
       "canonicalName": "Nevis Fruit Company Ltd.",
@@ -7674,7 +7665,7 @@
         "missing_linkedin_url",
         "source_failed"
       ],
-      "probedAt": "2026-12-16T06:10:44.995790+00:00"
+      "probedAt": "2026-12-22T19:40:01.089847+00:00"
     },
     {
       "canonicalName": "Green and Red Apple Pty Ltd.",
@@ -7726,7 +7717,7 @@
         "missing_contact_url",
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:10:49.424069+00:00"
+      "probedAt": "2026-12-22T19:40:07.021091+00:00"
     },
     {
       "canonicalName": "LFP Lizenzen fuer Fruechte und Pflanzen GmbH",
@@ -7778,7 +7769,7 @@
       "auditFlags": [
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:10:51.327933+00:00"
+      "probedAt": "2026-12-22T19:40:09.614017+00:00"
     },
     {
       "canonicalName": "International Varieties Unlimited / PFV",
@@ -7866,10 +7857,10 @@
       },
       "source": {
         "url": "https://apps.ams.usda.gov/CMS/AdobeImages/202200195.pdf",
-        "ok": true,
-        "status": 200,
+        "ok": false,
+        "status": 500,
         "finalUrl": "https://apps.ams.usda.gov/CMS/AdobeImages/202200195.pdf",
-        "error": "",
+        "error": "HTTP 500",
         "title": "",
         "checkType": "http"
       },
@@ -7883,11 +7874,12 @@
         "checkType": "missing"
       },
       "news": [],
-      "qaStatus": "verified_with_gaps",
+      "qaStatus": "needs_fix",
       "auditFlags": [
-        "missing_linkedin_url"
+        "missing_linkedin_url",
+        "source_failed"
       ],
-      "probedAt": "2026-12-16T06:10:52.969428+00:00"
+      "probedAt": "2026-12-22T19:40:10.331278+00:00"
     },
     {
       "canonicalName": "Groupe Mercier",
@@ -7939,7 +7931,7 @@
       "news": [],
       "qaStatus": "verified",
       "auditFlags": [],
-      "probedAt": "2026-12-16T06:10:56.059971+00:00"
+      "probedAt": "2026-12-22T19:40:14.418156+00:00"
     },
     {
       "canonicalName": "Star Group / Star Fruits Diffusion",
@@ -7993,7 +7985,7 @@
       "auditFlags": [
         "linkedin_manual_check_required"
       ],
-      "probedAt": "2026-12-16T06:10:59.298375+00:00"
+      "probedAt": "2026-12-22T19:40:16.093909+00:00"
     },
     {
       "canonicalName": "Fleuren Tree Nursery",
@@ -8057,7 +8049,7 @@
       "news": [],
       "qaStatus": "verified",
       "auditFlags": [],
-      "probedAt": "2026-12-16T06:11:09.876119+00:00"
+      "probedAt": "2026-12-22T19:40:28.354237+00:00"
     },
     {
       "canonicalName": "Fruitist / AGV Innovation",
@@ -8123,7 +8115,7 @@
       "auditFlags": [
         "linkedin_manual_check_required"
       ],
-      "probedAt": "2026-12-16T06:11:10.127808+00:00"
+      "probedAt": "2026-12-22T19:40:28.572614+00:00"
     },
     {
       "canonicalName": "Frank P. Matthews Ltd.",
@@ -8136,11 +8128,11 @@
       "keywordCounts": {
         "varieties": 7,
         "apple": 12,
-        "plum": 20,
+        "plum": 19,
         "cherry": 3
       },
       "relevanceStatus": "strong",
-      "relevanceScore": 30,
+      "relevanceScore": 42,
       "positiveSignals": {
         "apple": 5,
         "cherry": 1,
@@ -8150,7 +8142,9 @@
         "varieties": 3
       },
       "badSignals": {},
-      "aliasHits": [],
+      "aliasHits": [
+        "frank p. matthews"
+      ],
       "relevanceNotes": "Website has strong public breeding, variety, crop, or licensing relevance.",
       "evidenceLinks": [
         {
@@ -8208,7 +8202,7 @@
       "news": [],
       "qaStatus": "verified",
       "auditFlags": [],
-      "probedAt": "2026-12-16T06:11:13.550425+00:00"
+      "probedAt": "2026-12-22T19:40:31.657292+00:00"
     },
     {
       "canonicalName": "Vernoge",
@@ -8261,7 +8255,7 @@
         "missing_linkedin_url",
         "source_failed"
       ],
-      "probedAt": "2026-12-16T06:11:13.601454+00:00"
+      "probedAt": "2026-12-22T19:40:31.764294+00:00"
     },
     {
       "canonicalName": "JFT Nurseries Pty Ltd.",
@@ -8325,7 +8319,7 @@
       "auditFlags": [
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:11:27.181041+00:00"
+      "probedAt": "2026-12-22T19:40:39.997716+00:00"
     },
     {
       "canonicalName": "Oregon Blueberry Farm and Nursery",
@@ -8336,13 +8330,13 @@
       "error": "",
       "title": "Oregon Blueberry | Nursery • Genetics • Farm",
       "keywordCounts": {
-        "variety": 13,
+        "variety": 15,
         "varieties": 13,
         "genetic": 10,
         "genetics": 10,
-        "patent": 12,
+        "patent": 14,
         "brand": 4,
-        "blueberry": 272,
+        "blueberry": 276,
         "apple": 5
       },
       "relevanceStatus": "strong",
@@ -8403,12 +8397,12 @@
           "url": "https://www.oblueberry.com/sales/"
         },
         {
-          "label": "Facebook",
-          "url": "https://facebook.com/oregonblueberry/"
+          "label": "Careers",
+          "url": "https://www.oblueberry.com/research-technician/"
         },
         {
-          "label": "Linkedin",
-          "url": "https://linkedin.com/company/oregon-blueberry"
+          "label": "Facebook",
+          "url": "https://facebook.com/oregonblueberry/"
         }
       ],
       "contact": {
@@ -8443,7 +8437,7 @@
       "auditFlags": [
         "linkedin_manual_check_required"
       ],
-      "probedAt": "2026-12-16T06:11:28.819402+00:00"
+      "probedAt": "2026-12-22T19:40:41.529009+00:00"
     },
     {
       "canonicalName": "Baker PVR Limited",
@@ -8496,7 +8490,7 @@
         "missing_linkedin_url",
         "source_failed"
       ],
-      "probedAt": "2026-12-16T06:11:28.868379+00:00"
+      "probedAt": "2026-12-22T19:40:41.615958+00:00"
     },
     {
       "canonicalName": "Island Grove Ag.",
@@ -8568,7 +8562,7 @@
       "auditFlags": [
         "linkedin_manual_check_required"
       ],
-      "probedAt": "2026-12-16T06:11:29.170336+00:00"
+      "probedAt": "2026-12-22T19:40:41.897339+00:00"
     },
     {
       "canonicalName": "Howell Fruit Advantage LLC",
@@ -8620,7 +8614,7 @@
         "missing_contact_url",
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:11:29.393424+00:00"
+      "probedAt": "2026-12-22T19:40:42.012051+00:00"
     },
     {
       "canonicalName": "Nipama LLC",
@@ -8672,7 +8666,7 @@
         "missing_contact_url",
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:11:30.944600+00:00"
+      "probedAt": "2026-12-22T19:40:43.111009+00:00"
     },
     {
       "canonicalName": "Sunglo Varieties Limited",
@@ -8724,7 +8718,7 @@
         "missing_linkedin_url",
         "source_failed"
       ],
-      "probedAt": "2026-12-16T06:11:35.528506+00:00"
+      "probedAt": "2026-12-22T19:40:47.157035+00:00"
     },
     {
       "canonicalName": "Zespri Group Limited",
@@ -8780,7 +8774,7 @@
       "news": [],
       "qaStatus": "verified",
       "auditFlags": [],
-      "probedAt": "2026-12-16T06:11:40.293754+00:00"
+      "probedAt": "2026-12-22T19:40:51.554349+00:00"
     },
     {
       "canonicalName": "Dole South Africa",
@@ -8844,7 +8838,7 @@
       "news": [],
       "qaStatus": "verified",
       "auditFlags": [],
-      "probedAt": "2026-12-16T06:11:49.782634+00:00"
+      "probedAt": "2026-12-22T19:41:01.115845+00:00"
     },
     {
       "canonicalName": "Cuna de Platero",
@@ -8898,7 +8892,7 @@
       "auditFlags": [
         "weak_website_relevance"
       ],
-      "probedAt": "2026-12-16T06:11:55.282970+00:00"
+      "probedAt": "2026-12-22T19:41:08.297837+00:00"
     },
     {
       "canonicalName": "Westfalia Fruit / Hans Merensky Holdings",
@@ -8958,7 +8952,7 @@
       "auditFlags": [
         "linkedin_manual_check_required"
       ],
-      "probedAt": "2026-12-16T06:11:57.232953+00:00"
+      "probedAt": "2026-12-22T19:41:10.909364+00:00"
     },
     {
       "canonicalName": "Croc Valley Farms (Pty) Ltd",
@@ -9010,7 +9004,7 @@
         "missing_contact_url",
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:12:12.328317+00:00"
+      "probedAt": "2026-12-22T19:41:14.110703+00:00"
     },
     {
       "canonicalName": "South African Avocado Growers Association",
@@ -9066,7 +9060,7 @@
         "weak_website_relevance",
         "linkedin_manual_check_required"
       ],
-      "probedAt": "2026-12-16T06:12:20.751064+00:00"
+      "probedAt": "2026-12-22T19:41:23.106761+00:00"
     },
     {
       "canonicalName": "Summerland Varieties Corp.",
@@ -9165,7 +9159,7 @@
       "auditFlags": [
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:12:38.433417+00:00"
+      "probedAt": "2026-12-22T19:41:24.942101+00:00"
     },
     {
       "canonicalName": "Caudle Apple Inc.",
@@ -9217,7 +9211,7 @@
         "missing_contact_url",
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:12:38.667985+00:00"
+      "probedAt": "2026-12-22T19:41:25.060208+00:00"
     },
     {
       "canonicalName": "Qualiagro S.A.",
@@ -9269,7 +9263,7 @@
         "missing_contact_url",
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:12:38.883824+00:00"
+      "probedAt": "2026-12-22T19:41:25.233922+00:00"
     },
     {
       "canonicalName": "Changsha Yanoon BioTech Co. Ltd.",
@@ -9320,7 +9314,7 @@
         "missing_website",
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:12:40.238009+00:00"
+      "probedAt": "2026-12-22T19:41:26.822390+00:00"
     },
     {
       "canonicalName": "CITA Aragon",
@@ -9382,7 +9376,7 @@
       "auditFlags": [
         "linkedin_manual_check_required"
       ],
-      "probedAt": "2026-12-16T06:12:44.937832+00:00"
+      "probedAt": "2026-12-22T19:41:31.584077+00:00"
     },
     {
       "canonicalName": "Berry Gardens Growers",
@@ -9394,7 +9388,7 @@
       "title": "Welcome | Berry Gardens Growers ..",
       "keywordCounts": {
         "varieties": 1,
-        "strawberry": 1,
+        "blueberry": 1,
         "plum": 1,
         "cherry": 2
       },
@@ -9443,7 +9437,7 @@
         "weak_website_relevance",
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:12:46.796672+00:00"
+      "probedAt": "2026-12-22T19:41:33.803971+00:00"
     },
     {
       "canonicalName": "Annapeter Property Limited",
@@ -9472,10 +9466,10 @@
       },
       "source": {
         "url": "https://gazette.govt.nz/notice/id/2023-ds2000",
-        "ok": true,
-        "status": 200,
+        "ok": false,
+        "status": 302,
         "finalUrl": "https://gazette.govt.nz/notice/id/2023-ds2000",
-        "error": "",
+        "error": "HTTP 302",
         "title": "",
         "checkType": "http"
       },
@@ -9493,9 +9487,10 @@
       "auditFlags": [
         "missing_website",
         "missing_contact_url",
-        "missing_linkedin_url"
+        "missing_linkedin_url",
+        "source_failed"
       ],
-      "probedAt": "2026-12-16T06:12:47.586926+00:00"
+      "probedAt": "2026-12-22T19:41:34.572804+00:00"
     },
     {
       "canonicalName": "Powell Navel Pty Ltd.",
@@ -9547,7 +9542,7 @@
         "missing_contact_url",
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:12:47.835997+00:00"
+      "probedAt": "2026-12-22T19:41:34.697700+00:00"
     },
     {
       "canonicalName": "Willashben Pty Ltd.",
@@ -9599,7 +9594,7 @@
         "missing_contact_url",
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:12:49.026295+00:00"
+      "probedAt": "2026-12-22T19:41:36.112357+00:00"
     },
     {
       "canonicalName": "CABP 4 Limited",
@@ -9651,7 +9646,7 @@
         "missing_contact_url",
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:12:49.265035+00:00"
+      "probedAt": "2026-12-22T19:41:36.600197+00:00"
     },
     {
       "canonicalName": "Comoset (Pty) Ltd.",
@@ -9703,7 +9698,7 @@
         "missing_contact_url",
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:12:50.242807+00:00"
+      "probedAt": "2026-12-22T19:41:37.555622+00:00"
     },
     {
       "canonicalName": "Seminis Vegetable Seeds",
@@ -9765,7 +9760,7 @@
         "missing_contact_url",
         "linkedin_manual_check_required"
       ],
-      "probedAt": "2026-12-16T06:12:50.850578+00:00"
+      "probedAt": "2026-12-22T19:41:38.951906+00:00"
     },
     {
       "canonicalName": "Constellation Brands U.S. Operations",
@@ -9776,7 +9771,7 @@
       "error": "",
       "title": "Constellation Brands | Premium Beer, Wine and Spirits &ndash; Constellation Brands Corporate Website",
       "keywordCounts": {
-        "brand": 405,
+        "brand": 406,
         "apple": 4
       },
       "relevanceStatus": "strong",
@@ -9873,7 +9868,7 @@
       "auditFlags": [
         "linkedin_manual_check_required"
       ],
-      "probedAt": "2026-12-16T06:12:51.312224+00:00"
+      "probedAt": "2026-12-22T19:41:39.579141+00:00"
     },
     {
       "canonicalName": "CAP Farms Inc.",
@@ -9925,7 +9920,7 @@
         "missing_contact_url",
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:12:51.507417+00:00"
+      "probedAt": "2026-12-22T19:41:39.729821+00:00"
     },
     {
       "canonicalName": "AGRANA Fruit Services GmbH",
@@ -9992,7 +9987,7 @@
       "auditFlags": [
         "linkedin_manual_check_required"
       ],
-      "probedAt": "2026-12-16T06:12:52.695324+00:00"
+      "probedAt": "2026-12-22T19:41:41.135017+00:00"
     },
     {
       "canonicalName": "HOB Co. Ltd.",
@@ -10070,7 +10065,7 @@
         "weak_website_relevance",
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:12:56.706587+00:00"
+      "probedAt": "2026-12-22T19:41:45.506413+00:00"
     },
     {
       "canonicalName": "Nippon Ryokusan Co. Ltd.",
@@ -10121,7 +10116,7 @@
         "weak_website_relevance",
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:12:59.811240+00:00"
+      "probedAt": "2026-12-22T19:41:49.244271+00:00"
     },
     {
       "canonicalName": "Black Venture Farm / Frutura",
@@ -10192,7 +10187,7 @@
       "auditFlags": [
         "linkedin_manual_check_required"
       ],
-      "probedAt": "2026-12-16T06:13:00.556258+00:00"
+      "probedAt": "2026-12-22T19:41:50.845638+00:00"
     },
     {
       "canonicalName": "Del Monte International GmbH",
@@ -10207,12 +10202,12 @@
         "varieties": 3,
         "trademark": 8,
         "brand": 8,
-        "apple": 9
+        "apple": 6
       },
       "relevanceStatus": "strong",
-      "relevanceScore": 54,
+      "relevanceScore": 52,
       "positiveSignals": {
-        "apple": 2,
+        "apple": 1,
         "brand": 2,
         "license": 1,
         "trademark": 8,
@@ -10241,10 +10236,6 @@
         {
           "label": "",
           "url": "https://freshdelmonte.com/news/the-viral-pinkglow-pineapple-is-everywhere-but-how-does-it-actually-taste/"
-        },
-        {
-          "label": "",
-          "url": "https://freshdelmonte.com/news/del-monte-corporation-celebrates-international-pineapple-day-as-the-ultimate-summer-fruit-surges-in-popularity/"
         }
       ],
       "contact": {
@@ -10279,7 +10270,7 @@
       "auditFlags": [
         "linkedin_manual_check_required"
       ],
-      "probedAt": "2026-12-16T06:13:00.958698+00:00"
+      "probedAt": "2026-12-22T19:41:51.188276+00:00"
     },
     {
       "canonicalName": "Ben Dor Fruits & Nurseries Ltd",
@@ -10376,7 +10367,7 @@
       "auditFlags": [
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:13:04.000125+00:00"
+      "probedAt": "2026-12-22T19:41:54.794328+00:00"
     },
     {
       "canonicalName": "Mattivi Breeding S.S.",
@@ -10387,7 +10378,7 @@
       "error": "",
       "title": "Mattivi Group — We breed. We propagate. We grow.",
       "keywordCounts": {
-        "variety": 75,
+        "variety": 79,
         "varieties": 56,
         "genetic": 17,
         "genetics": 17,
@@ -10396,19 +10387,20 @@
         "strawberry": 28,
         "raspberry": 15,
         "blackberry": 9,
-        "apple": 2
+        "apple": 3
       },
       "relevanceStatus": "strong",
       "relevanceScore": 100,
       "positiveSignals": {
+        "apple": 1,
         "blackberry": 8,
         "blueberry": 12,
         "brand": 5,
-        "breeder": 2,
-        "breeding": 14,
+        "breeder": 1,
+        "breeding": 9,
         "genetic": 7,
         "genetics": 7,
-        "license": 17,
+        "license": 16,
         "licensing": 14,
         "nursery": 32,
         "pbr": 14,
@@ -10417,7 +10409,7 @@
         "raspberry": 12,
         "strawberry": 20,
         "varieties": 38,
-        "variety": 41
+        "variety": 39
       },
       "badSignals": {},
       "aliasHits": [],
@@ -10504,7 +10496,7 @@
       "auditFlags": [
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:13:06.259408+00:00"
+      "probedAt": "2026-12-22T19:41:58.265319+00:00"
     },
     {
       "canonicalName": "Bayerisches Obstzentrum / BayOZ",
@@ -10558,7 +10550,7 @@
         "weak_website_relevance",
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:13:08.269341+00:00"
+      "probedAt": "2026-12-22T19:42:00.522242+00:00"
     },
     {
       "canonicalName": "University of Cordoba / UCOLIVO",
@@ -10611,7 +10603,7 @@
         "weak_website_relevance",
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:13:09.656577+00:00"
+      "probedAt": "2026-12-22T19:42:02.015627+00:00"
     },
     {
       "canonicalName": "CREA Fruit Breeding",
@@ -10622,14 +10614,14 @@
       "error": "",
       "title": "CREA - Consiglio per la ricerca in agricoltura e l&#39;analisi dell&#39;economia agraria - CREA",
       "keywordCounts": {
-        "genetic": 9,
+        "genetic": 15,
         "brand": 2
       },
       "relevanceStatus": "strong",
-      "relevanceScore": 24,
+      "relevanceScore": 22,
       "positiveSignals": {
         "breeding": 1,
-        "genetic": 4,
+        "genetic": 3,
         "seed": 1
       },
       "badSignals": {},
@@ -10639,8 +10631,8 @@
       "relevanceNotes": "Website has strong public breeding, variety, crop, or licensing relevance.",
       "evidenceLinks": [
         {
-          "label": "LEGGI DI PIU' arrow_right_alt",
-          "url": "https://www.crea.gov.it/-/il-miglioramento-genetico-a-tutela-della-biodiversit%C3%A0-il-contributo-del-crea-alla-riscoperta-degli-orzi-antichi-di-montagna"
+          "label": "",
+          "url": "https://www.crea.gov.it/-/clima-geopolitica-intelligenza-artificiale-miglioramento-genetico-nutrizione-focus-sulle-sfide-della-ricerca-crea-nel-2027"
         }
       ],
       "contact": {
@@ -10675,7 +10667,7 @@
       "auditFlags": [
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:13:11.940850+00:00"
+      "probedAt": "2026-12-22T19:42:04.277136+00:00"
     },
     {
       "canonicalName": "Miyoshi Agri-Tech Co. Ltd.",
@@ -10734,7 +10726,7 @@
         "missing_linkedin_url",
         "source_failed"
       ],
-      "probedAt": "2026-12-16T06:13:14.651149+00:00"
+      "probedAt": "2026-12-22T19:42:06.750622+00:00"
     },
     {
       "canonicalName": "IRTA / Hot Climate Partnership",
@@ -10792,7 +10784,7 @@
       "auditFlags": [
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:13:23.459437+00:00"
+      "probedAt": "2026-12-22T19:42:16.311617+00:00"
     },
     {
       "canonicalName": "Royal Berries / Hortifrut",
@@ -10864,7 +10856,7 @@
       "auditFlags": [
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:13:24.068265+00:00"
+      "probedAt": "2026-12-22T19:42:17.118838+00:00"
     },
     {
       "canonicalName": "Camposol S.A.",
@@ -10876,14 +10868,14 @@
       "title": "Home - Camposol",
       "keywordCounts": {
         "brand": 4,
-        "blueberry": 3,
+        "blueberry": 2,
         "grape": 9,
         "apple": 1
       },
       "relevanceStatus": "strong",
-      "relevanceScore": 44,
+      "relevanceScore": 42,
       "positiveSignals": {
-        "blueberry": 3,
+        "blueberry": 2,
         "brand": 2,
         "grape": 4,
         "plants": 1
@@ -10904,7 +10896,7 @@
           "url": "https://www.camposol.com/news-and-press/"
         },
         {
-          "label": "Blueberry Muffin Cake with Maple Glaze",
+          "label": "Blueberry Orange Cardamon Crostata",
           "url": "https://www.camposol.com/recipes/"
         }
       ],
@@ -10940,7 +10932,7 @@
       "auditFlags": [
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:13:25.103561+00:00"
+      "probedAt": "2026-12-22T19:42:18.582260+00:00"
     },
     {
       "canonicalName": "NARO Fruit Breeding",
@@ -11023,7 +11015,7 @@
       "auditFlags": [
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:13:27.203076+00:00"
+      "probedAt": "2026-12-22T19:42:20.558788+00:00"
     },
     {
       "canonicalName": "Queensland DPI Fruit Breeding",
@@ -11075,7 +11067,7 @@
         "contact_failed",
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:13:30.491397+00:00"
+      "probedAt": "2026-12-22T19:42:23.991483+00:00"
     },
     {
       "canonicalName": "Yamagata Prefecture Fruit Breeding",
@@ -11128,7 +11120,7 @@
         "weak_website_relevance",
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:13:32.216822+00:00"
+      "probedAt": "2026-12-22T19:42:24.898700+00:00"
     },
     {
       "canonicalName": "Chinese Academy of Sciences Kiwifruit Programs",
@@ -11180,7 +11172,7 @@
         "contact_failed",
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:14:15.759856+00:00"
+      "probedAt": "2026-12-22T19:43:08.021172+00:00"
     },
     {
       "canonicalName": "Sichuan Provincial Academy / Mingzhang Kiwifruit",
@@ -11232,7 +11224,7 @@
         "contact_failed",
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:14:56.138489+00:00"
+      "probedAt": "2026-12-22T19:43:48.633042+00:00"
     },
     {
       "canonicalName": "Huron Plant Technologies LLC",
@@ -11288,7 +11280,7 @@
       "auditFlags": [
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:14:56.810699+00:00"
+      "probedAt": "2026-12-22T19:43:49.885042+00:00"
     },
     {
       "canonicalName": "Oregon State University Hazelnut Program",
@@ -11307,7 +11299,7 @@
         "grape": 8
       },
       "relevanceStatus": "strong",
-      "relevanceScore": 42,
+      "relevanceScore": 40,
       "positiveSignals": {
         "breeding": 4,
         "cultivar": 1,
@@ -11316,7 +11308,7 @@
         "genetics": 1,
         "grape": 2,
         "nursery": 3,
-        "plants": 2
+        "plants": 1
       },
       "badSignals": {},
       "aliasHits": [
@@ -11373,7 +11365,7 @@
       "auditFlags": [
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:14:59.209330+00:00"
+      "probedAt": "2026-12-22T19:43:52.005797+00:00"
     },
     {
       "canonicalName": "ITUM / IMIDA Table Grape Program",
@@ -11488,7 +11480,7 @@
       "auditFlags": [
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:15:03.065103+00:00"
+      "probedAt": "2026-12-22T19:43:55.925786+00:00"
     },
     {
       "canonicalName": "Rusticas del Guadalquivir S.L.",
@@ -11545,7 +11537,7 @@
         "weak_website_relevance",
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:15:06.132248+00:00"
+      "probedAt": "2026-12-22T19:43:58.986456+00:00"
     },
     {
       "canonicalName": "Nova Siri Genetics S.r.l.",
@@ -11658,7 +11650,7 @@
       "auditFlags": [
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:15:15.348429+00:00"
+      "probedAt": "2026-12-22T19:44:05.232810+00:00"
     },
     {
       "canonicalName": "GAEC des Pepinieres Gromolard",
@@ -11711,7 +11703,7 @@
         "weak_website_relevance",
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:15:17.277032+00:00"
+      "probedAt": "2026-12-22T19:44:08.176917+00:00"
     },
     {
       "canonicalName": "Gradilis Holding SAS",
@@ -11770,7 +11762,7 @@
       "auditFlags": [
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:15:20.407474+00:00"
+      "probedAt": "2026-12-22T19:44:13.421456+00:00"
     },
     {
       "canonicalName": "Institute of Experimental Botany Apple Breeding",
@@ -11885,7 +11877,7 @@
       "auditFlags": [
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:15:26.145181+00:00"
+      "probedAt": "2026-12-22T19:44:20.101722+00:00"
     },
     {
       "canonicalName": "University of Minnesota Fruit Breeding",
@@ -11962,7 +11954,7 @@
       "auditFlags": [
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:15:26.814112+00:00"
+      "probedAt": "2026-12-22T19:44:20.797331+00:00"
     },
     {
       "canonicalName": "ARO Volcani Citrus Breeding",
@@ -12031,7 +12023,7 @@
       "auditFlags": [
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:15:28.532697+00:00"
+      "probedAt": "2026-12-22T19:44:23.167934+00:00"
     },
     {
       "canonicalName": "M.M. Gryshko National Botanical Garden",
@@ -12082,7 +12074,7 @@
         "weak_website_relevance",
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:15:33.394100+00:00"
+      "probedAt": "2026-12-22T19:44:28.859250+00:00"
     },
     {
       "canonicalName": "IMIDA Fruit Breeding",
@@ -12149,7 +12141,7 @@
         "url": "https://www.imida.es/contacto",
         "ok": true,
         "status": 200,
-        "finalUrl": "https://validate.perfdrive.com/?ssa=0cc756b6-c6f7-4d83-b721-77ef444829f8&ssb=50689290783&ssc=https%3A%2F%2Fwww.imida.es%2Fcontacto&ssi=a7a60ed2-dhsu-4ecf-a507-2e9af179aa44&ssk=botmanager_support@radware.com&ssm=51682477634706952104096742235811&ssn=75c5684bbecd54b5c7162fb74c72d40b68b6b9515444-7772-4c54-8835a3&sso=cee358b7-68cb2351d316a7495af02f041057d28d5599a1c7404f9907&ssp=65190899671797459510179746524110770&ssq=96208610173560549260301735650302244632256&ssr=OS4yMzQuMjIyLjcy&sst=Mozilla/5.0%20(Windows%20NT%2010.0;%20Win64;%20x64)&ssu=&ssv=&ssw=&ssx=eyJfX3V6bWYiOiI3ZjkwMDBiOTUxNTQ0NC03NzcyLTRjNTQtODhiNy02OGNiMjM1MWQzMTYxLTE3OTc0MDE3MzUxMzAwLTAwNDhhNzhhMjY1NDY0NzRmNDMxMCIsInV6bXgiOiI3ZmMwMDAyNjRhMGFkYy04NTFhLTQwM2UtYjE4MS1kYmJiMDQ2ZmRlYTAxLTE3OTc0MDE3MzUxMjkwLTAxMmY3YWIzMjJlYjQ2NWJjODcxMCIsInJkIjoiaW1pZGEuZXMifQ==",
+        "finalUrl": "https://validate.perfdrive.com/?ssa=5ec304ef-ed0a-4903-8734-c69c2b87b867&ssb=34804276724&ssc=https%3A%2F%2Fwww.imida.es%2Fcontacto&ssi=61917351-dhsu-4092-8dad-a37eba14d432&ssk=botmanager_support@radware.com&ssm=99006584494050917104045795508599&ssn=2f23a4fce3b126d5773ab6a80715a62e3cef45f68ad3-ac48-44d1-815472&sso=df76b569-becd7d14bb158db5202ae5c79a80f2055d853764925bb405&ssp=09492973311797964228179793194964330&ssq=00320126867152797762368671382001354452835&ssr=MTMwLjEzMS4xMDMuMjI2&sst=Mozilla/5.0%20(Windows%20NT%2010.0;%20Win64;%20x64)&ssu=&ssv=&ssw=&ssx=eyJfX3V6bWYiOiI3ZjkwMDA0NWY2OGFkMy1hYzQ4LTQ0ZDEtODU2OS1iZWNkN2QxNGJiMTUxLTE3OTc5Njg2NzExNzEwLTAwNGE5NjY5ZjM0Mjk4OTcyODQxMCIsInJkIjoiaW1pZGEuZXMiLCJ1em14IjoiN2ZjMDAwYWI0NzIwZTItMjdkNC00OTRkLThiNTMtZGJhZjg1ZjM0Y2FmMS0xNzk3OTY4NjcxMTcxMC0wMTM5NGViMzc2M2I3ZGY2ZWI1MTAifQ==",
         "error": "",
         "title": "Radware Captcha Page",
         "checkType": "http"
@@ -12178,7 +12170,7 @@
         "weak_website_relevance",
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:15:35.360483+00:00"
+      "probedAt": "2026-12-22T19:44:31.491343+00:00"
     },
     {
       "canonicalName": "Splendor Produce",
@@ -12236,7 +12228,7 @@
       "auditFlags": [
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:15:35.563999+00:00"
+      "probedAt": "2026-12-22T19:44:32.164448+00:00"
     },
     {
       "canonicalName": "Feno Scarl",
@@ -12333,7 +12325,7 @@
       "auditFlags": [
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:15:43.420364+00:00"
+      "probedAt": "2026-12-22T19:44:41.044543+00:00"
     },
     {
       "canonicalName": "Berryneo S.L.",
@@ -12393,7 +12385,7 @@
       "auditFlags": [
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:15:51.836381+00:00"
+      "probedAt": "2026-12-22T19:44:50.282806+00:00"
     },
     {
       "canonicalName": "Hortplant Jerzy Dominikowski",
@@ -12450,7 +12442,7 @@
       "auditFlags": [
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:15:53.521336+00:00"
+      "probedAt": "2026-12-22T19:44:54.321043+00:00"
     },
     {
       "canonicalName": "Escande Breeding Group",
@@ -12503,7 +12495,7 @@
         "weak_website_relevance",
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:15:54.936040+00:00"
+      "probedAt": "2026-12-22T19:44:56.086102+00:00"
     },
     {
       "canonicalName": "Ibergen Frutales S.L.",
@@ -12512,39 +12504,15 @@
       "status": 200,
       "finalUrl": "https://ibergen.es/",
       "error": "",
-      "title": "Ibergen",
-      "keywordCounts": {
-        "brand": 18,
-        "apple": 1,
-        "plum": 21
-      },
-      "relevanceStatus": "strong",
-      "relevanceScore": 22,
-      "positiveSignals": {
-        "brand": 7,
-        "plum": 4
-      },
+      "title": "",
+      "keywordCounts": {},
+      "relevanceStatus": "weak",
+      "relevanceScore": 0,
+      "positiveSignals": {},
       "badSignals": {},
       "aliasHits": [],
-      "relevanceNotes": "Website has strong public breeding, variety, crop, or licensing relevance.",
-      "evidenceLinks": [
-        {
-          "label": "IberPlum",
-          "url": "https://ibergen.es/iberplum/"
-        },
-        {
-          "label": "BabyPlum",
-          "url": "https://ibergen.es/babyplum/"
-        },
-        {
-          "label": "",
-          "url": "https://ibergen.es/iberplum"
-        },
-        {
-          "label": "",
-          "url": "https://ibergen.es/babyplum"
-        }
-      ],
+      "relevanceNotes": "Website opens, but public page has limited breeding/variety relevance signals.",
+      "evidenceLinks": [],
       "contact": {
         "url": "https://ibergen.es/",
         "ok": true,
@@ -12560,7 +12528,7 @@
         "status": 200,
         "finalUrl": "https://ibergen.es/",
         "error": "",
-        "title": "Ibergen",
+        "title": "",
         "checkType": "same_as_website"
       },
       "linkedin": {
@@ -12586,9 +12554,10 @@
       ],
       "qaStatus": "verified_with_gaps",
       "auditFlags": [
+        "weak_website_relevance",
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:15:56.405075+00:00"
+      "probedAt": "2026-12-22T19:44:57.897650+00:00"
     },
     {
       "canonicalName": "COTEVISA",
@@ -12643,7 +12612,7 @@
         "weak_website_relevance",
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:15:57.821341+00:00"
+      "probedAt": "2026-12-22T19:44:59.658428+00:00"
     },
     {
       "canonicalName": "Zouk B.V.",
@@ -12729,7 +12698,7 @@
       "auditFlags": [
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:16:00.038178+00:00"
+      "probedAt": "2026-12-22T19:45:02.662686+00:00"
     },
     {
       "canonicalName": "Citrogold Pty Ltd",
@@ -12781,67 +12750,40 @@
         "contact_failed",
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:16:01.957206+00:00"
+      "probedAt": "2026-12-22T19:45:05.419924+00:00"
     },
     {
       "canonicalName": "Embrapa Grape and Wine",
       "website": "https://www.embrapa.br/uva-e-vinho",
-      "ok": true,
-      "status": 200,
-      "finalUrl": "https://www.embrapa.br/web/uva-e-vinho",
-      "error": "",
-      "title": "Inicial - Embrapa Uva e Vinho - Portal Embrapa",
-      "keywordCounts": {
-        "cultivar": 26,
-        "genetic": 2,
-        "apple": 1
-      },
-      "relevanceStatus": "strong",
-      "relevanceScore": 100,
-      "positiveSignals": {
-        "cultivar": 17,
-        "license": 33
-      },
+      "ok": false,
+      "status": "",
+      "finalUrl": "https://www.embrapa.br/uva-e-vinho",
+      "error": "URLError: <urlopen error timed out>",
+      "title": "",
+      "keywordCounts": {},
+      "relevanceStatus": "not_checked",
+      "relevanceScore": 0,
+      "positiveSignals": {},
       "badSignals": {},
-      "aliasHits": [
-        "embrapa uva e vinho",
-        "embrapa"
-      ],
-      "relevanceNotes": "Website has strong public breeding, variety, crop, or licensing relevance.",
-      "evidenceLinks": [
-        {
-          "label": "Cultivares e Porta-enxertos",
-          "url": "https://www.embrapa.br/web/uva-e-vinho/cultivares-e-porta-enxertos"
-        },
-        {
-          "label": "Todas as cultivares e porta-enxertos",
-          "url": "https://www.embrapa.br/uva-e-vinho/cultivares-e-porta-enxertos"
-        },
-        {
-          "label": "",
-          "url": "https://www.embrapa.br/busca-de-publicacoes/-/publicacao/1190101/variabilidade-genetica-de-vitivirus-potencialmente-associados-ao-complexo-do-lenho-rugoso-da-videira"
-        },
-        {
-          "label": "",
-          "url": "https://www.embrapa.br/busca-de-publicacoes/-/publicacao/1189410/desempenho-de-cultivares-de-uva-brs-para-elaboracao-de-suco-em-sistema-organico-de-producao"
-        }
-      ],
+      "aliasHits": [],
+      "relevanceNotes": "Website content was not fetched, so semantic relevance could not be checked.",
+      "evidenceLinks": [],
       "contact": {
         "url": "https://www.embrapa.br/uva-e-vinho",
-        "ok": true,
-        "status": 200,
-        "finalUrl": "https://www.embrapa.br/web/uva-e-vinho",
-        "error": "",
-        "title": "Inicial - Embrapa Uva e Vinho - Portal Embrapa",
+        "ok": false,
+        "status": "",
+        "finalUrl": "https://www.embrapa.br/uva-e-vinho",
+        "error": "URLError: <urlopen error timed out>",
+        "title": "",
         "checkType": "http"
       },
       "source": {
         "url": "https://www.embrapa.br/uva-e-vinho",
-        "ok": true,
-        "status": 200,
-        "finalUrl": "https://www.embrapa.br/web/uva-e-vinho",
-        "error": "",
-        "title": "Inicial - Embrapa Uva e Vinho - Portal Embrapa",
+        "ok": false,
+        "status": "",
+        "finalUrl": "https://www.embrapa.br/uva-e-vinho",
+        "error": "URLError: <urlopen error timed out>",
+        "title": "",
         "checkType": "same_as_website"
       },
       "linkedin": {
@@ -12854,11 +12796,14 @@
         "checkType": "missing"
       },
       "news": [],
-      "qaStatus": "verified_with_gaps",
+      "qaStatus": "unresolved",
       "auditFlags": [
-        "missing_linkedin_url"
+        "website_failed",
+        "contact_failed",
+        "missing_linkedin_url",
+        "source_failed"
       ],
-      "probedAt": "2026-12-16T06:16:08.887647+00:00"
+      "probedAt": "2026-12-22T19:45:46.375092+00:00"
     },
     {
       "canonicalName": "GJH LLC",
@@ -12910,7 +12855,7 @@
         "contact_failed",
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:16:09.148045+00:00"
+      "probedAt": "2026-12-22T19:45:46.657253+00:00"
     },
     {
       "canonicalName": "Todolivo S.L.",
@@ -12995,7 +12940,7 @@
       "auditFlags": [
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:16:11.208557+00:00"
+      "probedAt": "2026-12-22T19:45:48.943528+00:00"
     },
     {
       "canonicalName": "Sino-NZ Innovation Limited",
@@ -13101,7 +13046,7 @@
       "auditFlags": [
         "missing_linkedin_url"
       ],
-      "probedAt": "2026-12-16T06:16:12.179893+00:00"
+      "probedAt": "2026-12-22T19:45:50.633068+00:00"
     }
   ]
 }
