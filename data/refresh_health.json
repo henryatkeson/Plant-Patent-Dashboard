@@ -1,28 +1,28 @@
 {
   "metadata": {
     "title": "Dashboard Refresh Health",
-    "checkedAt": "2026-12-22T19:48:19.898013+00:00",
+    "checkedAt": "2026-12-29T20:33:31.051604+00:00",
     "status": "warning",
     "errorCount": 0,
     "warningCount": 2
   },
   "counts": {
-    "plantPatents": 4851,
+    "plantPatents": 4865,
     "cpvoRecords": 115141,
-    "ownerProfiles": 12363,
-    "breederAffiliations": 9213,
+    "ownerProfiles": 12369,
+    "breederAffiliations": 9214,
     "companyProfiles": 179,
     "manualAudits": 35,
     "webEvidenceProfiles": 485,
     "profileEvidenceLinks": 1419,
-    "webResearchRows": 12363
+    "webResearchRows": 12369
   },
   "checks": [
     {
       "name": "patent_dataset_present",
       "ok": true,
       "severity": "error",
-      "detail": "4,851 plant-patent rows"
+      "detail": "4,865 plant-patent rows"
     },
     {
       "name": "cpvo_dataset_present",
@@ -34,13 +34,13 @@
       "name": "owner_profiles_present",
       "ok": true,
       "severity": "error",
-      "detail": "12,363 owner profiles"
+      "detail": "12,369 owner profiles"
     },
     {
       "name": "breeder_affiliations_present",
       "ok": true,
       "severity": "error",
-      "detail": "9,213 breeder relationships"
+      "detail": "9,214 breeder relationships"
     },
     {
       "name": "breeder_affiliation_enums_valid",
@@ -88,13 +88,13 @@
       "name": "profile_audit_covers_every_owner",
       "ok": true,
       "severity": "error",
-      "detail": "12,363 audit rows for 12,363 owners"
+      "detail": "12,369 audit rows for 12,369 owners"
     },
     {
       "name": "web_research_covers_every_owner",
       "ok": true,
       "severity": "error",
-      "detail": "12,363 research rows for 12,363 owners"
+      "detail": "12,369 research rows for 12,369 owners"
     },
     {
       "name": "unique_company_profiles",
@@ -154,13 +154,13 @@
       "name": "profile_evidence_links_reachable",
       "ok": false,
       "severity": "warning",
-      "detail": "25 evidence links need replacement or manual review"
+      "detail": "77 evidence links need replacement or manual review"
     },
     {
       "name": "research_status_totals_match",
       "ok": true,
       "severity": "error",
-      "detail": "Status totals 12,363; research rows 12,363"
+      "detail": "Status totals 12,369; research rows 12,369"
     }
   ]
 }
